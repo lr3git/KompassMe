@@ -15,7 +15,7 @@
   ],
   "scripts": {
     "build": "npm run build -w @kompassme/reader",
-    "test": "node --test \"packages/*/test/**/*.test.ts\" \"tests/unit/**/*.test.mjs\"",
+    "test": "node --test \"packages/*/test/**/*.test.ts\" \"cli/test/**/*.test.ts\" \"tests/unit/**/*.test.mjs\"",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "lint": "eslint .",
     "format": "prettier --write .",
@@ -23,12 +23,15 @@
     "guard": "node scripts/content-guard.mjs",
     "serve": "node scripts/serve.mjs apps/reader/dist 4173",
     "e2e": "playwright test",
-    "check": "npm run lint && npm run typecheck && npm test && npm run guard && npm run build"
+    "check": "npm run lint && npm run typecheck && npm test && npm run guard && npm run build",
+    "build:cli": "esbuild cli/src/main.ts --bundle --platform=node --format=esm --target=node22 --outfile=cli/dist/kompassme.mjs",
+    "golden:update": "UPDATE_GOLDEN=1 node --test \"packages/core/test/examples.test.ts\""
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
     "@playwright/test": "^1.65.1",
     "@types/node": "^26.6.11",
+    "ajv": "^8.20.0",
     "esbuild": "^0.28.2",
     "eslint": "^10.16.0",
     "globals": "^17.14.0",

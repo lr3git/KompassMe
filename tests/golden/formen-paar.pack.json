@@ -1,0 +1,182 @@
+{
+ "schema": "1.0",
+ "pack": {
+  "id": "beispiel-paar",
+  "title": "Tierkinder",
+  "subtitle": "Beispiel für die Form „Paar“ (Tabelle)",
+  "language": "de",
+  "locale": "de-AT",
+  "created": "2026-11-29",
+  "examDate": null,
+  "icon": "book",
+  "private": false,
+  "settings": {
+   "spelling": "lenient",
+   "bonusDefault": false,
+   "bonusMaxShare": 0.2
+  },
+  "meta": {
+   "madeWith": "hand",
+   "checked": true
+  }
+ },
+ "learner": {
+  "band": "8-9",
+  "grade": "",
+  "country": "AT",
+  "readingLevel": "band-default",
+  "needs": []
+ },
+ "sources": [
+  {
+   "id": "s1",
+   "kind": "other",
+   "name": "Eigener Text",
+   "status": "readable",
+   "parts": [
+    {
+     "id": "p1",
+     "what": "Tiere und ihre Jungen"
+    }
+   ]
+  }
+ ],
+ "topics": [
+  {
+   "id": "t",
+   "name": "Tierkinder"
+  }
+ ],
+ "pools": {},
+ "relations": [
+  {
+   "id": "kind",
+   "forward": "Wie heißt das Junge vom {a}?",
+   "backward": "Welches Tier bekommt ein {b}?",
+   "statement": "Das Junge vom {a} heißt {b}.",
+   "typeSide": "b",
+   "table": [
+    "Tier",
+    "Junges"
+   ]
+  }
+ ],
+ "groups": [],
+ "units": [
+  {
+   "id": "u-kind-pferd",
+   "topic": "t",
+   "type": "pair",
+   "statement": null,
+   "more": null,
+   "data": {
+    "relation": "kind",
+    "a": "Pferd",
+    "b": "Fohlen"
+   },
+   "importance": "key",
+   "scope": "core",
+   "origin": "extracted",
+   "source": {
+    "sourceId": "s1",
+    "part": "p1"
+   },
+   "imageId": null,
+   "emoji": null
+  },
+  {
+   "id": "u-kind-schaf",
+   "topic": "t",
+   "type": "pair",
+   "statement": null,
+   "more": null,
+   "data": {
+    "relation": "kind",
+    "a": "Schaf",
+    "b": "Lamm"
+   },
+   "importance": "key",
+   "scope": "core",
+   "origin": "extracted",
+   "source": {
+    "sourceId": "s1",
+    "part": "p1"
+   },
+   "imageId": null,
+   "emoji": null
+  },
+  {
+   "id": "u-kind-rind",
+   "topic": "t",
+   "type": "pair",
+   "statement": null,
+   "more": null,
+   "data": {
+    "relation": "kind",
+    "a": "Rind",
+    "b": "Kalb"
+   },
+   "importance": "key",
+   "scope": "core",
+   "origin": "extracted",
+   "source": {
+    "sourceId": "s1",
+    "part": "p1"
+   },
+   "imageId": null,
+   "emoji": null
+  },
+  {
+   "id": "u-kind-schwein",
+   "topic": "t",
+   "type": "pair",
+   "statement": null,
+   "more": null,
+   "data": {
+    "relation": "kind",
+    "a": "Schwein",
+    "b": "Ferkel"
+   },
+   "importance": "key",
+   "scope": "core",
+   "origin": "extracted",
+   "source": {
+    "sourceId": "s1",
+    "part": "p1"
+   },
+   "imageId": null,
+   "emoji": null
+  },
+  {
+   "id": "u-kind-reh",
+   "topic": "t",
+   "type": "pair",
+   "statement": null,
+   "more": null,
+   "data": {
+    "relation": "kind",
+    "a": "Reh",
+    "b": "Kitz"
+   },
+   "importance": "key",
+   "scope": "core",
+   "origin": "extracted",
+   "source": {
+    "sourceId": "s1",
+    "part": "p1"
+   },
+   "imageId": null,
+   "emoji": null
+  }
+ ],
+ "images": [],
+ "mockExam": {
+  "title": "Probetest Tierkinder",
+  "count": 8
+ },
+ "report": {
+  "leftOut": [],
+  "flagged": [],
+  "sourceNotes": []
+ }
+}

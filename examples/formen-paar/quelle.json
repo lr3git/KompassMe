@@ -1,0 +1,40 @@
+{
+  "schema": "1.0",
+  "id": "beispiel-paar",
+  "title": "Tierkinder",
+  "subtitle": "Beispiel für die Form „Paar“ (Tabelle)",
+  "learner": { "band": "8-9" },
+  "meta": { "madeWith": "hand", "checked": true },
+  "sources": [
+    {
+      "id": "s1",
+      "kind": "other",
+      "name": "Eigener Text",
+      "status": "readable",
+      "parts": [{ "id": "p1", "what": "Tiere und ihre Jungen" }]
+    }
+  ],
+  "relations": [
+    {
+      "id": "kind",
+      "forward": "Wie heißt das Junge vom {a}?",
+      "backward": "Welches Tier bekommt ein {b}?",
+      "statement": "Das Junge vom {a} heißt {b}.",
+      "typeSide": "b",
+      "table": ["Tier", "Junges"]
+    }
+  ],
+  "topics": [
+    {
+      "id": "t",
+      "name": "Tierkinder",
+      "units": [
+        { "rel": "kind", "a": "Pferd", "b": "Fohlen", "source": "s1/p1" },
+        { "rel": "kind", "a": "Schaf", "b": "Lamm", "source": "s1/p1" },
+        { "rel": "kind", "a": "Rind", "b": "Kalb", "source": "s1/p1" },
+        { "rel": "kind", "a": "Schwein", "b": "Ferkel", "source": "s1/p1" },
+        { "rel": "kind", "a": "Reh", "b": "Kitz", "source": "s1/p1" }
+      ]
+    }
+  ]
+}

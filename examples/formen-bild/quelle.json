@@ -1,0 +1,62 @@
+{
+  "schema": "1.0",
+  "id": "beispiel-bild",
+  "title": "Flächen",
+  "subtitle": "Beispiel für die Form „Bild“",
+  "learner": { "band": "8-9" },
+  "meta": { "madeWith": "hand", "checked": true },
+  "sources": [
+    {
+      "id": "s1",
+      "kind": "other",
+      "name": "Eigener Text",
+      "status": "readable",
+      "parts": [{ "id": "p1", "what": "Ebene Figuren" }]
+    }
+  ],
+  "groups": [
+    {
+      "id": "flaeche",
+      "prompt": "Wie heißt diese Fläche?",
+      "pickPrompt": "Welches Bild zeigt ein {label}?",
+      "statement": "Das ist ein {label}.",
+      "imageAlt": "Fläche"
+    }
+  ],
+  "topics": [
+    {
+      "id": "f",
+      "name": "Flächen",
+      "units": [
+        {
+          "group": "flaeche",
+          "label": "Dreieck",
+          "image": "img/dreieck.svg",
+          "more": "Es hat drei Ecken.",
+          "source": "s1/p1"
+        },
+        {
+          "group": "flaeche",
+          "label": "Quadrat",
+          "image": "img/quadrat.svg",
+          "more": "Es hat vier gleich lange Seiten.",
+          "source": "s1/p1"
+        },
+        {
+          "group": "flaeche",
+          "label": "Rechteck",
+          "image": "img/rechteck.svg",
+          "more": "Gegenüberliegende Seiten sind gleich lang.",
+          "source": "s1/p1"
+        },
+        {
+          "group": "flaeche",
+          "label": "Kreis",
+          "image": "img/kreis.svg",
+          "more": "Er hat keine Ecken.",
+          "source": "s1/p1"
+        }
+      ]
+    }
+  ]
+}

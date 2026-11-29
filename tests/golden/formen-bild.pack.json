@@ -1,0 +1,185 @@
+{
+ "schema": "1.0",
+ "pack": {
+  "id": "beispiel-bild",
+  "title": "Flächen",
+  "subtitle": "Beispiel für die Form „Bild“",
+  "language": "de",
+  "locale": "de-AT",
+  "created": "2026-11-29",
+  "examDate": null,
+  "icon": "book",
+  "private": false,
+  "settings": {
+   "spelling": "lenient",
+   "bonusDefault": false,
+   "bonusMaxShare": 0.2
+  },
+  "meta": {
+   "madeWith": "hand",
+   "checked": true
+  }
+ },
+ "learner": {
+  "band": "8-9",
+  "grade": "",
+  "country": "AT",
+  "readingLevel": "band-default",
+  "needs": []
+ },
+ "sources": [
+  {
+   "id": "s1",
+   "kind": "other",
+   "name": "Eigener Text",
+   "status": "readable",
+   "parts": [
+    {
+     "id": "p1",
+     "what": "Ebene Figuren"
+    }
+   ]
+  }
+ ],
+ "topics": [
+  {
+   "id": "f",
+   "name": "Flächen"
+  }
+ ],
+ "pools": {},
+ "relations": [],
+ "groups": [
+  {
+   "id": "flaeche",
+   "prompt": "Wie heißt diese Fläche?",
+   "pickPrompt": "Welches Bild zeigt ein {label}?",
+   "statement": "Das ist ein {label}."
+  }
+ ],
+ "units": [
+  {
+   "id": "u-flaeche-dreieck",
+   "topic": "f",
+   "type": "visual",
+   "statement": null,
+   "more": "Es hat drei Ecken.",
+   "data": {
+    "group": "flaeche",
+    "label": "Dreieck"
+   },
+   "importance": "key",
+   "scope": "core",
+   "origin": "extracted",
+   "source": {
+    "sourceId": "s1",
+    "part": "p1"
+   },
+   "imageId": "img-dreieck",
+   "emoji": null
+  },
+  {
+   "id": "u-flaeche-quadrat",
+   "topic": "f",
+   "type": "visual",
+   "statement": null,
+   "more": "Es hat vier gleich lange Seiten.",
+   "data": {
+    "group": "flaeche",
+    "label": "Quadrat"
+   },
+   "importance": "key",
+   "scope": "core",
+   "origin": "extracted",
+   "source": {
+    "sourceId": "s1",
+    "part": "p1"
+   },
+   "imageId": "img-quadrat",
+   "emoji": null
+  },
+  {
+   "id": "u-flaeche-rechteck",
+   "topic": "f",
+   "type": "visual",
+   "statement": null,
+   "more": "Gegenüberliegende Seiten sind gleich lang.",
+   "data": {
+    "group": "flaeche",
+    "label": "Rechteck"
+   },
+   "importance": "key",
+   "scope": "core",
+   "origin": "extracted",
+   "source": {
+    "sourceId": "s1",
+    "part": "p1"
+   },
+   "imageId": "img-rechteck",
+   "emoji": null
+  },
+  {
+   "id": "u-flaeche-kreis",
+   "topic": "f",
+   "type": "visual",
+   "statement": null,
+   "more": "Er hat keine Ecken.",
+   "data": {
+    "group": "flaeche",
+    "label": "Kreis"
+   },
+   "importance": "key",
+   "scope": "core",
+   "origin": "extracted",
+   "source": {
+    "sourceId": "s1",
+    "part": "p1"
+   },
+   "imageId": "img-kreis",
+   "emoji": null
+  }
+ ],
+ "images": [
+  {
+   "id": "img-dreieck",
+   "kind": "svg",
+   "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" role=\"img\" aria-label=\"Fläche\"><polygon points=\"50,12 90,86 10,86\" fill=\"#E4F0F2\" stroke=\"#1F6F7F\" stroke-width=\"4\" stroke-linejoin=\"round\"/></svg>",
+   "origin": "own",
+   "alt": "Fläche",
+   "file": "img/dreieck.svg"
+  },
+  {
+   "id": "img-quadrat",
+   "kind": "svg",
+   "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" role=\"img\" aria-label=\"Fläche\"><rect x=\"18\" y=\"18\" width=\"64\" height=\"64\" fill=\"#E4F0F2\" stroke=\"#1F6F7F\" stroke-width=\"4\"/></svg>",
+   "origin": "own",
+   "alt": "Fläche",
+   "file": "img/quadrat.svg"
+  },
+  {
+   "id": "img-rechteck",
+   "kind": "svg",
+   "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" role=\"img\" aria-label=\"Fläche\"><rect x=\"8\" y=\"28\" width=\"84\" height=\"44\" fill=\"#E4F0F2\" stroke=\"#1F6F7F\" stroke-width=\"4\"/></svg>",
+   "origin": "own",
+   "alt": "Fläche",
+   "file": "img/rechteck.svg"
+  },
+  {
+   "id": "img-kreis",
+   "kind": "svg",
+   "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" role=\"img\" aria-label=\"Fläche\"><circle cx=\"50\" cy=\"50\" r=\"38\" fill=\"#E4F0F2\" stroke=\"#1F6F7F\" stroke-width=\"4\"/></svg>",
+   "origin": "own",
+   "alt": "Fläche",
+   "file": "img/kreis.svg"
+  }
+ ],
+ "mockExam": {
+  "title": "Probetest Flächen",
+  "count": 8
+ },
+ "report": {
+  "leftOut": [],
+  "flagged": [],
+  "sourceNotes": []
+ }
+}

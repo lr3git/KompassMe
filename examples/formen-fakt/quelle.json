@@ -1,0 +1,59 @@
+{
+  "schema": "1.0",
+  "id": "beispiel-fakt",
+  "title": "Wasserkreislauf",
+  "subtitle": "Beispiel für die Form „Fakt“",
+  "learner": { "band": "10-11" },
+  "meta": { "madeWith": "hand", "checked": true },
+  "sources": [
+    {
+      "id": "s1",
+      "kind": "other",
+      "name": "Eigener Text",
+      "status": "readable",
+      "parts": [{ "id": "p1", "what": "Wasserkreislauf" }]
+    }
+  ],
+  "topics": [
+    {
+      "id": "w",
+      "name": "Wasserkreislauf",
+      "units": [
+        {
+          "id": "verdunsten",
+          "q": "Was passiert mit Wasser, wenn die Sonne es erwärmt?",
+          "answer": "Es verdunstet",
+          "accept": ["verdunstet", "verdunsten"],
+          "wrong": ["Es gefriert", "Es versickert", "Es schmilzt"],
+          "statement": "Wenn die Sonne Wasser erwärmt, verdunstet es und steigt als Wasserdampf auf.",
+          "source": "s1/p1"
+        },
+        {
+          "id": "wolken",
+          "gap": "Wenn Wasserdampf abkühlt, entstehen ___.",
+          "answer": "Wolken",
+          "statement": "Wenn Wasserdampf in der Höhe abkühlt, entstehen Wolken.",
+          "source": "s1/p1"
+        },
+        {
+          "id": "niederschlag",
+          "tf": [
+            { "s": "Regen, Schnee und Hagel sind Niederschlag.", "ok": true },
+            { "s": "Nebel ist dasselbe wie Hagel.", "ok": false }
+          ],
+          "statement": "Regen, Schnee und Hagel nennt man Niederschlag.",
+          "source": "s1/p1"
+        },
+        {
+          "id": "grundwasser",
+          "q": "Wie nennt man Wasser, das in den Boden sickert und sich dort sammelt?",
+          "answer": "Grundwasser",
+          "wrong": ["Regenwasser", "Meerwasser", "Wasserdampf"],
+          "statement": "Wasser, das in den Boden sickert und sich dort sammelt, heißt Grundwasser.",
+          "source": "s1/p1",
+          "supporting": true
+        }
+      ]
+    }
+  ]
+}

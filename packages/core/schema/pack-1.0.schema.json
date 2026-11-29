@@ -1,0 +1,138 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://lr3git.github.io/KompassMe/schema/pack-1.0.schema.json",
+  "title": "KompassMe Pack 1.0",
+  "description": "A compiled Lernpaket, as the app runs it. Made by the compiler from a Quelle; not written by hand.",
+  "type": "object",
+  "required": [
+    "schema",
+    "pack",
+    "learner",
+    "sources",
+    "topics",
+    "pools",
+    "relations",
+    "groups",
+    "units",
+    "images",
+    "mockExam",
+    "report"
+  ],
+  "properties": {
+    "schema": { "const": "1.0" },
+    "pack": {
+      "type": "object",
+      "required": [
+        "id",
+        "title",
+        "language",
+        "locale",
+        "created",
+        "examDate",
+        "icon",
+        "private",
+        "settings",
+        "meta"
+      ],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+        "title": { "type": "string" },
+        "subtitle": { "type": "string" },
+        "language": { "type": "string" },
+        "locale": { "type": "string" },
+        "created": { "type": "string" },
+        "examDate": { "type": ["string", "null"] },
+        "icon": { "type": "string" },
+        "startTitle": { "type": "string" },
+        "private": {
+          "type": "boolean",
+          "description": "true when pictures from the material are inside: family use only, never published."
+        },
+        "settings": {
+          "type": "object",
+          "required": ["spelling", "bonusDefault", "bonusMaxShare"],
+          "properties": {
+            "spelling": { "enum": ["lenient", "strict"] },
+            "bonusDefault": { "type": "boolean" },
+            "bonusMaxShare": { "type": "number" }
+          }
+        },
+        "meta": {
+          "type": "object",
+          "required": ["madeWith", "checked"],
+          "properties": {
+            "madeWith": { "type": "string" },
+            "checked": { "type": "boolean" },
+            "promptVersion": { "type": "string" }
+          }
+        }
+      }
+    },
+    "learner": {
+      "type": "object",
+      "required": ["band"],
+      "properties": {
+        "band": { "enum": ["6-7", "8-9", "10-11", "12-14", "15+"] },
+        "grade": { "type": "string" },
+        "country": { "type": "string" }
+      }
+    },
+    "sources": { "type": "array" },
+    "topics": { "type": "array", "items": { "type": "object", "required": ["id", "name"] } },
+    "pools": { "type": "object" },
+    "relations": { "type": "array" },
+    "groups": { "type": "array" },
+    "units": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "topic",
+          "type",
+          "data",
+          "importance",
+          "scope",
+          "origin",
+          "source",
+          "imageId"
+        ],
+        "properties": {
+          "id": { "type": "string", "pattern": "^u-" },
+          "topic": { "type": "string" },
+          "type": { "enum": ["fact", "pair", "set", "order", "visual", "word", "skill"] },
+          "statement": { "type": ["string", "null"] },
+          "more": { "type": ["string", "null"] },
+          "data": { "type": "object", "description": "The unit's own fields from the Quelle." },
+          "importance": { "enum": ["key", "supporting"] },
+          "scope": { "enum": ["core", "bonus"] },
+          "origin": { "enum": ["extracted", "parent", "bonus-web"] },
+          "source": { "type": ["object", "null"] },
+          "imageId": { "type": ["string", "null"] },
+          "emoji": { "type": ["string", "null"] }
+        }
+      }
+    },
+    "images": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "kind", "origin", "alt"],
+        "properties": {
+          "id": { "type": "string" },
+          "kind": { "enum": ["svg", "data", "catalog"] },
+          "origin": { "enum": ["own", "licensed", "source-photo", "catalog"] },
+          "alt": { "type": "string" },
+          "svg": { "type": "string" },
+          "data": { "type": "string", "pattern": "^data:image/(png|jpeg|webp|gif);base64," },
+          "ref": { "type": "string" },
+          "file": { "type": "string" },
+          "sourceId": { "type": "string" },
+          "licence": { "type": "string" }
+        }
+      }
+    },
+    "mockExam": { "type": "object", "required": ["title", "count"] },
+    "report": { "type": "object", "required": ["leftOut", "flagged", "sourceNotes"] }
+  }
+}

@@ -1,0 +1,641 @@
+{
+ "schema": "1.0",
+ "pack": {
+  "id": "sonnensystem-beispiel",
+  "title": "Sonnensystem",
+  "subtitle": "Beispiel: Planeten, Sonne, Erde und Mond",
+  "language": "de",
+  "locale": "de-AT",
+  "created": "2026-11-29",
+  "examDate": null,
+  "icon": "star",
+  "private": false,
+  "settings": {
+   "spelling": "lenient",
+   "bonusDefault": false,
+   "bonusMaxShare": 0.2
+  },
+  "meta": {
+   "madeWith": "hand",
+   "checked": true
+  }
+ },
+ "learner": {
+  "band": "10-11",
+  "grade": "3. Klasse Volksschule",
+  "country": "AT",
+  "readingLevel": "band-default",
+  "needs": []
+ },
+ "sources": [
+  {
+   "id": "s1",
+   "kind": "photo",
+   "name": "Arbeitsblatt Sonnensystem (Beispiel)",
+   "status": "readable",
+   "parts": [
+    {
+     "id": "p1",
+     "where": "Seite 1, oben",
+     "what": "Die acht Planeten von der Sonne aus, mit Merksatz"
+    },
+    {
+     "id": "p2",
+     "where": "Seite 1, Mitte",
+     "what": "Gesteinsplaneten und Riesenplaneten"
+    },
+    {
+     "id": "p3",
+     "where": "Seite 1, unten",
+     "what": "Steckbriefe: Besonderheiten der Planeten"
+    },
+    {
+     "id": "p4",
+     "where": "Seite 2, oben",
+     "what": "Sonne, Tag und Jahr"
+    },
+    {
+     "id": "p5",
+     "where": "Seite 2, Mitte",
+     "what": "Der Mond und die Mondphasen"
+    },
+    {
+     "id": "p6",
+     "where": "Seite 2, unten",
+     "what": "Arbeitsanweisung und Ausmalbild",
+     "skip": "nur Anleitung und Dekoration"
+    }
+   ]
+  }
+ ],
+ "topics": [
+  {
+   "id": "pl",
+   "name": "Planeten",
+   "hint": "Reihenfolge, Gesteinsplaneten, Besonderheiten",
+   "color": "sea"
+  },
+  {
+   "id": "em",
+   "name": "Sonne, Erde und Mond",
+   "hint": "Tag, Jahr, Mondphasen",
+   "color": "sun"
+  }
+ ],
+ "pools": {
+  "planeten": [
+   "Merkur",
+   "Venus",
+   "Erde",
+   "Mars",
+   "Jupiter",
+   "Saturn",
+   "Uranus",
+   "Neptun"
+  ]
+ },
+ "relations": [
+  {
+   "id": "besonderheit",
+   "forward": "Was stimmt für {aAkk}?",
+   "backward": "Welcher Planet {b}?",
+   "statement": "{aNom} {b}.",
+   "typeSide": "a",
+   "table": [
+    "Planet",
+    "Besonderheit"
+   ]
+  }
+ ],
+ "groups": [
+  {
+   "id": "mondphase",
+   "prompt": "Wie heißt diese Mondphase?",
+   "pickPrompt": "Welches Bild zeigt den {label}?",
+   "statement": "Das ist der {label}.",
+   "title": "Mondphasen"
+  }
+ ],
+ "units": [
+  {
+   "id": "u-reihenfolge",
+   "topic": "pl",
+   "type": "order",
+   "statement": "Von der Sonne aus: Merkur, Venus, Erde, Mars, Jupiter, Saturn, Uranus, Neptun.",
+   "more": "Merksatz: Mein Vater erklärt mir jeden Sonntag unseren Nachthimmel.",
+   "data": {
+    "name": "Die Planeten von der Sonne aus",
+    "items": [
+     "Merkur",
+     "Venus",
+     "Erde",
+     "Mars",
+     "Jupiter",
+     "Saturn",
+     "Uranus",
+     "Neptun"
+    ],
+    "prompts": [
+     {
+      "q": "Welcher Planet ist der Sonne am nächsten?",
+      "i": 0,
+      "level": 1
+     },
+     {
+      "q": "Welcher Planet ist am weitesten von der Sonne entfernt?",
+      "i": 7,
+      "level": 1
+     },
+     {
+      "q": "Welcher Planet kommt von der Sonne aus direkt nach der Erde?",
+      "i": 3,
+      "level": 2
+     },
+     {
+      "q": "Welcher Planet kommt von der Sonne aus direkt vor der Erde?",
+      "i": 1,
+      "level": 2
+     }
+    ],
+    "orderPrompt": "Ordne die Planeten von der Sonne aus. Tippe sie der Reihe nach an.",
+    "tf": [
+     {
+      "s": "Die Erde ist der dritte Planet von der Sonne aus.",
+      "ok": true
+     }
+    ]
+   },
+   "importance": "key",
+   "scope": "core",
+   "origin": "extracted",
+   "source": {
+    "sourceId": "s1",
+    "part": "p1",
+    "where": "Seite 1, oben"
+   },
+   "imageId": null,
+   "emoji": null
+  },
+  {
+   "id": "u-gesteinsplaneten",
+   "topic": "pl",
+   "type": "set",
+   "statement": "Die vier Gesteinsplaneten sind Merkur, Venus, Erde und Mars. Jupiter, Saturn, Uranus und Neptun sind Riesenplaneten aus Gas und Eis.",
+   "more": null,
+   "data": {
+    "name": "Gesteinsplaneten",
+    "exhaustive": true,
+    "members": [
+     "Merkur",
+     "Venus",
+     "Erde",
+     "Mars"
+    ],
+    "nonMembers": [
+     "Jupiter",
+     "Saturn",
+     "Uranus",
+     "Neptun"
+    ],
+    "memberPrompt": "Welcher Planet ist ein Gesteinsplanet?",
+    "nonMemberPrompt": "Welcher Planet ist KEIN Gesteinsplanet?",
+    "multiPrompt": "Welche Planeten sind Gesteinsplaneten? Tippe alle an.",
+    "missingPrompt": "Ein Gesteinsplanet fehlt. Welcher?"
+   },
+   "importance": "key",
+   "scope": "core",
+   "origin": "extracted",
+   "source": {
+    "sourceId": "s1",
+    "part": "p2",
+    "where": "Seite 1, Mitte"
+   },
+   "imageId": null,
+   "emoji": null
+  },
+  {
+   "id": "u-bes-merkur",
+   "topic": "pl",
+   "type": "pair",
+   "statement": null,
+   "more": null,
+   "data": {
+    "relation": "besonderheit",
+    "a": "Merkur",
+    "aAkk": "den Merkur",
+    "aNom": "Der Merkur",
+    "b": "ist der kleinste Planet"
+   },
+   "importance": "key",
+   "scope": "core",
+   "origin": "extracted",
+   "source": {
+    "sourceId": "s1",
+    "part": "p3",
+    "where": "Seite 1, unten"
+   },
+   "imageId": null,
+   "emoji": null
+  },
+  {
+   "id": "u-bes-venus",
+   "topic": "pl",
+   "type": "pair",
+   "statement": null,
+   "more": null,
+   "data": {
+    "relation": "besonderheit",
+    "a": "Venus",
+    "aAkk": "die Venus",
+    "aNom": "Die Venus",
+    "b": "ist der heißeste Planet"
+   },
+   "importance": "key",
+   "scope": "core",
+   "origin": "extracted",
+   "source": {
+    "sourceId": "s1",
+    "part": "p3",
+    "where": "Seite 1, unten"
+   },
+   "imageId": null,
+   "emoji": null
+  },
+  {
+   "id": "u-bes-erde",
+   "topic": "pl",
+   "type": "pair",
+   "statement": null,
+   "more": null,
+   "data": {
+    "relation": "besonderheit",
+    "a": "Erde",
+    "aAkk": "die Erde",
+    "aNom": "Die Erde",
+    "b": "ist der einzige Planet, auf dem man Leben kennt"
+   },
+   "importance": "key",
+   "scope": "core",
+   "origin": "extracted",
+   "source": {
+    "sourceId": "s1",
+    "part": "p3",
+    "where": "Seite 1, unten"
+   },
+   "imageId": null,
+   "emoji": null
+  },
+  {
+   "id": "u-bes-mars",
+   "topic": "pl",
+   "type": "pair",
+   "statement": null,
+   "more": null,
+   "data": {
+    "relation": "besonderheit",
+    "a": "Mars",
+    "aAkk": "den Mars",
+    "aNom": "Der Mars",
+    "b": "wird der Rote Planet genannt"
+   },
+   "importance": "key",
+   "scope": "core",
+   "origin": "extracted",
+   "source": {
+    "sourceId": "s1",
+    "part": "p3",
+    "where": "Seite 1, unten"
+   },
+   "imageId": null,
+   "emoji": null
+  },
+  {
+   "id": "u-bes-jupiter",
+   "topic": "pl",
+   "type": "pair",
+   "statement": null,
+   "more": null,
+   "data": {
+    "relation": "besonderheit",
+    "a": "Jupiter",
+    "aAkk": "den Jupiter",
+    "aNom": "Der Jupiter",
+    "b": "ist der größte Planet"
+   },
+   "importance": "key",
+   "scope": "core",
+   "origin": "extracted",
+   "source": {
+    "sourceId": "s1",
+    "part": "p3",
+    "where": "Seite 1, unten"
+   },
+   "imageId": null,
+   "emoji": null
+  },
+  {
+   "id": "u-bes-saturn",
+   "topic": "pl",
+   "type": "pair",
+   "statement": null,
+   "more": null,
+   "data": {
+    "relation": "besonderheit",
+    "a": "Saturn",
+    "aAkk": "den Saturn",
+    "aNom": "Der Saturn",
+    "b": "hat große, gut sichtbare Ringe"
+   },
+   "importance": "supporting",
+   "scope": "core",
+   "origin": "extracted",
+   "source": {
+    "sourceId": "s1",
+    "part": "p3",
+    "where": "Seite 1, unten"
+   },
+   "imageId": null,
+   "emoji": null
+  },
+  {
+   "id": "u-sonne-stern",
+   "topic": "em",
+   "type": "fact",
+   "statement": "Die Sonne ist ein Stern.",
+   "more": "Um sie kreisen die Planeten.",
+   "data": {
+    "q": "Was ist die Sonne?",
+    "answer": "ein Stern",
+    "accept": [
+     "Stern"
+    ],
+    "wrong": [
+     "ein Planet",
+     "ein Mond",
+     "ein Komet"
+    ],
+    "tf": [
+     {
+      "s": "Die Sonne ist ein Planet.",
+      "ok": false
+     }
+    ]
+   },
+   "importance": "key",
+   "scope": "core",
+   "origin": "extracted",
+   "source": {
+    "sourceId": "s1",
+    "part": "p4",
+    "where": "Seite 2, oben"
+   },
+   "imageId": null,
+   "emoji": null
+  },
+  {
+   "id": "u-erde-jahr",
+   "topic": "em",
+   "type": "fact",
+   "statement": "Die Erde braucht ungefähr 365 Tage für eine Runde um die Sonne. Das ist ein Jahr.",
+   "more": null,
+   "data": {
+    "q": "Wie viele Tage braucht die Erde ungefähr für eine Runde um die Sonne?",
+    "answer": "365",
+    "accept": [
+     "365 Tage"
+    ],
+    "wrong": [
+     "24",
+     "30",
+     "100",
+     "1000"
+    ]
+   },
+   "importance": "key",
+   "scope": "core",
+   "origin": "extracted",
+   "source": {
+    "sourceId": "s1",
+    "part": "p4",
+    "where": "Seite 2, oben"
+   },
+   "imageId": null,
+   "emoji": null
+  },
+  {
+   "id": "u-erde-tag",
+   "topic": "em",
+   "type": "fact",
+   "statement": "Die Erde dreht sich in ungefähr 24 Stunden einmal um sich selbst. Das ist ein Tag.",
+   "more": null,
+   "data": {
+    "q": "Wie viele Stunden braucht die Erde ungefähr, um sich einmal um sich selbst zu drehen?",
+    "answer": "24",
+    "accept": [
+     "24 Stunden"
+    ],
+    "wrong": [
+     "12",
+     "7",
+     "60",
+     "365"
+    ]
+   },
+   "importance": "supporting",
+   "scope": "core",
+   "origin": "extracted",
+   "source": {
+    "sourceId": "s1",
+    "part": "p4",
+    "where": "Seite 2, oben"
+   },
+   "imageId": null,
+   "emoji": null
+  },
+  {
+   "id": "u-mond-erde",
+   "topic": "em",
+   "type": "fact",
+   "statement": "Der Mond kreist um die Erde. Die Erde kreist um die Sonne.",
+   "more": null,
+   "data": {
+    "gap": "Der Mond kreist um die ___.",
+    "answer": "Erde",
+    "tf": [
+     {
+      "s": "Der Mond kreist um die Erde.",
+      "ok": true
+     },
+     {
+      "s": "Die Sonne kreist um die Erde.",
+      "ok": false
+     }
+    ]
+   },
+   "importance": "key",
+   "scope": "core",
+   "origin": "extracted",
+   "source": {
+    "sourceId": "s1",
+    "part": "p5",
+    "where": "Seite 2, Mitte"
+   },
+   "imageId": null,
+   "emoji": null
+  },
+  {
+   "id": "u-mondphase-vollmond",
+   "topic": "em",
+   "type": "visual",
+   "statement": null,
+   "more": "Man sieht den Mond als ganze helle Scheibe.",
+   "data": {
+    "group": "mondphase",
+    "label": "Vollmond"
+   },
+   "importance": "key",
+   "scope": "core",
+   "origin": "extracted",
+   "source": {
+    "sourceId": "s1",
+    "part": "p5",
+    "where": "Seite 2, Mitte"
+   },
+   "imageId": "img-mond-vollmond",
+   "emoji": null
+  },
+  {
+   "id": "u-mondphase-neumond",
+   "topic": "em",
+   "type": "visual",
+   "statement": null,
+   "more": "Man sieht den Mond fast gar nicht.",
+   "data": {
+    "group": "mondphase",
+    "label": "Neumond"
+   },
+   "importance": "key",
+   "scope": "core",
+   "origin": "extracted",
+   "source": {
+    "sourceId": "s1",
+    "part": "p5",
+    "where": "Seite 2, Mitte"
+   },
+   "imageId": "img-mond-neumond",
+   "emoji": null
+  },
+  {
+   "id": "u-mondphase-halbmond-zunehmend",
+   "topic": "em",
+   "type": "visual",
+   "statement": null,
+   "more": "Bei uns ist dann die rechte Hälfte hell.",
+   "data": {
+    "group": "mondphase",
+    "label": "Halbmond (zunehmend)",
+    "accept": [
+     "zunehmender Halbmond"
+    ]
+   },
+   "importance": "key",
+   "scope": "core",
+   "origin": "extracted",
+   "source": {
+    "sourceId": "s1",
+    "part": "p5",
+    "where": "Seite 2, Mitte"
+   },
+   "imageId": "img-mond-halbmond-zunehmend",
+   "emoji": null
+  },
+  {
+   "id": "u-mondphase-halbmond-abnehmend",
+   "topic": "em",
+   "type": "visual",
+   "statement": null,
+   "more": "Bei uns ist dann die linke Hälfte hell.",
+   "data": {
+    "group": "mondphase",
+    "label": "Halbmond (abnehmend)",
+    "accept": [
+     "abnehmender Halbmond"
+    ]
+   },
+   "importance": "key",
+   "scope": "core",
+   "origin": "extracted",
+   "source": {
+    "sourceId": "s1",
+    "part": "p5",
+    "where": "Seite 2, Mitte"
+   },
+   "imageId": "img-mond-halbmond-abnehmend",
+   "emoji": null
+  },
+  {
+   "id": "u-venus-tag",
+   "topic": "em",
+   "type": "fact",
+   "statement": "Die Venus dreht sich so langsam, dass ein Tag dort länger dauert als ein Venus-Jahr.",
+   "more": null,
+   "data": {
+    "tf": [
+     {
+      "s": "Auf der Venus dauert ein Tag länger als ein ganzes Venus-Jahr.",
+      "ok": true
+     }
+    ]
+   },
+   "importance": "key",
+   "scope": "bonus",
+   "origin": "bonus-web",
+   "source": null,
+   "imageId": null,
+   "emoji": null
+  }
+ ],
+ "images": [
+  {
+   "id": "img-mond-vollmond",
+   "kind": "svg",
+   "svg": "<svg width=\"140\" height=\"140\" viewBox=\"0 0 100 100\" role=\"img\" aria-label=\"Mond\"><rect width=\"100\" height=\"100\" rx=\"14\" fill=\"#1b2b3a\"/><circle cx=\"50\" cy=\"50\" r=\"36\" fill=\"#f3e7a6\"/></svg>",
+   "origin": "own",
+   "alt": "Mond",
+   "file": "img/mond-vollmond.svg"
+  },
+  {
+   "id": "img-mond-neumond",
+   "kind": "svg",
+   "svg": "<svg width=\"140\" height=\"140\" viewBox=\"0 0 100 100\" role=\"img\" aria-label=\"Mond\"><rect width=\"100\" height=\"100\" rx=\"14\" fill=\"#1b2b3a\"/><circle cx=\"50\" cy=\"50\" r=\"36\" fill=\"#2c3d4d\" stroke=\"#5b7280\" stroke-width=\"2\" stroke-dasharray=\"4 4\"/></svg>",
+   "origin": "own",
+   "alt": "Mond",
+   "file": "img/mond-neumond.svg"
+  },
+  {
+   "id": "img-mond-halbmond-zunehmend",
+   "kind": "svg",
+   "svg": "<svg width=\"140\" height=\"140\" viewBox=\"0 0 100 100\" role=\"img\" aria-label=\"Mond\"><rect width=\"100\" height=\"100\" rx=\"14\" fill=\"#1b2b3a\"/><circle cx=\"50\" cy=\"50\" r=\"36\" fill=\"#2c3d4d\"/><path d=\"M50 14 A36 36 0 0 1 50 86 Z\" fill=\"#f3e7a6\"/></svg>",
+   "origin": "own",
+   "alt": "Mond",
+   "file": "img/mond-halbmond-zunehmend.svg"
+  },
+  {
+   "id": "img-mond-halbmond-abnehmend",
+   "kind": "svg",
+   "svg": "<svg width=\"140\" height=\"140\" viewBox=\"0 0 100 100\" role=\"img\" aria-label=\"Mond\"><rect width=\"100\" height=\"100\" rx=\"14\" fill=\"#1b2b3a\"/><circle cx=\"50\" cy=\"50\" r=\"36\" fill=\"#2c3d4d\"/><path d=\"M50 14 A36 36 0 0 0 50 86 Z\" fill=\"#f3e7a6\"/></svg>",
+   "origin": "own",
+   "alt": "Mond",
+   "file": "img/mond-halbmond-abnehmend.svg"
+  }
+ ],
+ "mockExam": {
+  "title": "Probetest Sonnensystem",
+  "count": 8
+ },
+ "report": {
+  "leftOut": [],
+  "flagged": [],
+  "sourceNotes": []
+ }
+}

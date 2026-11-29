@@ -1,0 +1,167 @@
+{
+ "schema": "1.0",
+ "pack": {
+  "id": "beispiel-fakt",
+  "title": "Wasserkreislauf",
+  "subtitle": "Beispiel für die Form „Fakt“",
+  "language": "de",
+  "locale": "de-AT",
+  "created": "2026-11-29",
+  "examDate": null,
+  "icon": "book",
+  "private": false,
+  "settings": {
+   "spelling": "lenient",
+   "bonusDefault": false,
+   "bonusMaxShare": 0.2
+  },
+  "meta": {
+   "madeWith": "hand",
+   "checked": true
+  }
+ },
+ "learner": {
+  "band": "10-11",
+  "grade": "",
+  "country": "AT",
+  "readingLevel": "band-default",
+  "needs": []
+ },
+ "sources": [
+  {
+   "id": "s1",
+   "kind": "other",
+   "name": "Eigener Text",
+   "status": "readable",
+   "parts": [
+    {
+     "id": "p1",
+     "what": "Wasserkreislauf"
+    }
+   ]
+  }
+ ],
+ "topics": [
+  {
+   "id": "w",
+   "name": "Wasserkreislauf"
+  }
+ ],
+ "pools": {},
+ "relations": [],
+ "groups": [],
+ "units": [
+  {
+   "id": "u-verdunsten",
+   "topic": "w",
+   "type": "fact",
+   "statement": "Wenn die Sonne Wasser erwärmt, verdunstet es und steigt als Wasserdampf auf.",
+   "more": null,
+   "data": {
+    "q": "Was passiert mit Wasser, wenn die Sonne es erwärmt?",
+    "answer": "Es verdunstet",
+    "accept": [
+     "verdunstet",
+     "verdunsten"
+    ],
+    "wrong": [
+     "Es gefriert",
+     "Es versickert",
+     "Es schmilzt"
+    ]
+   },
+   "importance": "key",
+   "scope": "core",
+   "origin": "extracted",
+   "source": {
+    "sourceId": "s1",
+    "part": "p1"
+   },
+   "imageId": null,
+   "emoji": null
+  },
+  {
+   "id": "u-wolken",
+   "topic": "w",
+   "type": "fact",
+   "statement": "Wenn Wasserdampf in der Höhe abkühlt, entstehen Wolken.",
+   "more": null,
+   "data": {
+    "gap": "Wenn Wasserdampf abkühlt, entstehen ___.",
+    "answer": "Wolken"
+   },
+   "importance": "key",
+   "scope": "core",
+   "origin": "extracted",
+   "source": {
+    "sourceId": "s1",
+    "part": "p1"
+   },
+   "imageId": null,
+   "emoji": null
+  },
+  {
+   "id": "u-niederschlag",
+   "topic": "w",
+   "type": "fact",
+   "statement": "Regen, Schnee und Hagel nennt man Niederschlag.",
+   "more": null,
+   "data": {
+    "tf": [
+     {
+      "s": "Regen, Schnee und Hagel sind Niederschlag.",
+      "ok": true
+     },
+     {
+      "s": "Nebel ist dasselbe wie Hagel.",
+      "ok": false
+     }
+    ]
+   },
+   "importance": "key",
+   "scope": "core",
+   "origin": "extracted",
+   "source": {
+    "sourceId": "s1",
+    "part": "p1"
+   },
+   "imageId": null,
+   "emoji": null
+  },
+  {
+   "id": "u-grundwasser",
+   "topic": "w",
+   "type": "fact",
+   "statement": "Wasser, das in den Boden sickert und sich dort sammelt, heißt Grundwasser.",
+   "more": null,
+   "data": {
+    "q": "Wie nennt man Wasser, das in den Boden sickert und sich dort sammelt?",
+    "answer": "Grundwasser",
+    "wrong": [
+     "Regenwasser",
+     "Meerwasser",
+     "Wasserdampf"
+    ]
+   },
+   "importance": "supporting",
+   "scope": "core",
+   "origin": "extracted",
+   "source": {
+    "sourceId": "s1",
+    "part": "p1"
+   },
+   "imageId": null,
+   "emoji": null
+  }
+ ],
+ "images": [],
+ "mockExam": {
+  "title": "Probetest Wasserkreislauf",
+  "count": 8
+ },
+ "report": {
+  "leftOut": [],
+  "flagged": [],
+  "sourceNotes": []
+ }
+}

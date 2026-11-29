@@ -1,0 +1,318 @@
+{
+ "schema": "1.0",
+ "pack": {
+  "id": "lernwoerter-beispiel",
+  "title": "Lernwörter Woche 12",
+  "subtitle": "Beispiel: Wörter mit doppeltem Mitlaut, ie und ß",
+  "language": "de",
+  "locale": "de-AT",
+  "created": "2026-11-29",
+  "examDate": null,
+  "icon": "book",
+  "private": false,
+  "settings": {
+   "spelling": "strict",
+   "bonusDefault": false,
+   "bonusMaxShare": 0.2
+  },
+  "meta": {
+   "madeWith": "hand",
+   "checked": true
+  }
+ },
+ "learner": {
+  "band": "8-9",
+  "grade": "3. Klasse Volksschule",
+  "country": "AT",
+  "readingLevel": "band-default",
+  "needs": []
+ },
+ "sources": [
+  {
+   "id": "s1",
+   "kind": "photo",
+   "name": "Wortliste (Beispiel)",
+   "status": "readable",
+   "parts": [
+    {
+     "id": "p1",
+     "where": "Seite 1",
+     "what": "Zwölf Lernwörter mit Beispielsätzen"
+    }
+   ]
+  }
+ ],
+ "topics": [
+  {
+   "id": "w",
+   "name": "Lernwörter"
+  }
+ ],
+ "pools": {},
+ "relations": [],
+ "groups": [],
+ "units": [
+  {
+   "id": "u-wort-fahrrad",
+   "topic": "w",
+   "type": "word",
+   "statement": null,
+   "more": null,
+   "data": {
+    "word": "Fahrrad",
+    "sentence": "Ich fahre mit dem Fahrrad zur Schule."
+   },
+   "importance": "key",
+   "scope": "core",
+   "origin": "extracted",
+   "source": {
+    "sourceId": "s1",
+    "part": "p1",
+    "where": "Seite 1"
+   },
+   "imageId": null,
+   "emoji": null
+  },
+  {
+   "id": "u-wort-sonne",
+   "topic": "w",
+   "type": "word",
+   "statement": null,
+   "more": null,
+   "data": {
+    "word": "Sonne",
+    "sentence": "Die Sonne scheint warm."
+   },
+   "importance": "key",
+   "scope": "core",
+   "origin": "extracted",
+   "source": {
+    "sourceId": "s1",
+    "part": "p1",
+    "where": "Seite 1"
+   },
+   "imageId": null,
+   "emoji": null
+  },
+  {
+   "id": "u-wort-wasser",
+   "topic": "w",
+   "type": "word",
+   "statement": null,
+   "more": null,
+   "data": {
+    "word": "Wasser",
+    "sentence": "Im Glas ist frisches Wasser."
+   },
+   "importance": "key",
+   "scope": "core",
+   "origin": "extracted",
+   "source": {
+    "sourceId": "s1",
+    "part": "p1",
+    "where": "Seite 1"
+   },
+   "imageId": null,
+   "emoji": null
+  },
+  {
+   "id": "u-wort-biene",
+   "topic": "w",
+   "type": "word",
+   "statement": null,
+   "more": null,
+   "data": {
+    "word": "Biene",
+    "sentence": "Die Biene sammelt Nektar."
+   },
+   "importance": "key",
+   "scope": "core",
+   "origin": "extracted",
+   "source": {
+    "sourceId": "s1",
+    "part": "p1",
+    "where": "Seite 1"
+   },
+   "imageId": null,
+   "emoji": null
+  },
+  {
+   "id": "u-wort-spielen",
+   "topic": "w",
+   "type": "word",
+   "statement": null,
+   "more": null,
+   "data": {
+    "word": "spielen",
+    "sentence": "Wir spielen im Garten."
+   },
+   "importance": "key",
+   "scope": "core",
+   "origin": "extracted",
+   "source": {
+    "sourceId": "s1",
+    "part": "p1",
+    "where": "Seite 1"
+   },
+   "imageId": null,
+   "emoji": null
+  },
+  {
+   "id": "u-wort-strasse",
+   "topic": "w",
+   "type": "word",
+   "statement": null,
+   "more": null,
+   "data": {
+    "word": "Straße",
+    "sentence": "Die Straße ist nass."
+   },
+   "importance": "key",
+   "scope": "core",
+   "origin": "extracted",
+   "source": {
+    "sourceId": "s1",
+    "part": "p1",
+    "where": "Seite 1"
+   },
+   "imageId": null,
+   "emoji": null
+  },
+  {
+   "id": "u-wort-gross",
+   "topic": "w",
+   "type": "word",
+   "statement": null,
+   "more": null,
+   "data": {
+    "word": "groß",
+    "sentence": "Der Baum ist sehr groß."
+   },
+   "importance": "key",
+   "scope": "core",
+   "origin": "extracted",
+   "source": {
+    "sourceId": "s1",
+    "part": "p1",
+    "where": "Seite 1"
+   },
+   "imageId": null,
+   "emoji": null
+  },
+  {
+   "id": "u-wort-fuss",
+   "topic": "w",
+   "type": "word",
+   "statement": null,
+   "more": null,
+   "data": {
+    "word": "Fuß",
+    "sentence": "Mein Fuß tut weh."
+   },
+   "importance": "key",
+   "scope": "core",
+   "origin": "extracted",
+   "source": {
+    "sourceId": "s1",
+    "part": "p1",
+    "where": "Seite 1"
+   },
+   "imageId": null,
+   "emoji": null
+  },
+  {
+   "id": "u-wort-himmel",
+   "topic": "w",
+   "type": "word",
+   "statement": null,
+   "more": null,
+   "data": {
+    "word": "Himmel",
+    "sentence": "Der Himmel ist blau."
+   },
+   "importance": "key",
+   "scope": "core",
+   "origin": "extracted",
+   "source": {
+    "sourceId": "s1",
+    "part": "p1",
+    "where": "Seite 1"
+   },
+   "imageId": null,
+   "emoji": null
+  },
+  {
+   "id": "u-wort-tier",
+   "topic": "w",
+   "type": "word",
+   "statement": null,
+   "more": null,
+   "data": {
+    "word": "Tier",
+    "sentence": "Der Hund ist ein Tier."
+   },
+   "importance": "key",
+   "scope": "core",
+   "origin": "extracted",
+   "source": {
+    "sourceId": "s1",
+    "part": "p1",
+    "where": "Seite 1"
+   },
+   "imageId": null,
+   "emoji": null
+  },
+  {
+   "id": "u-wort-schnell",
+   "topic": "w",
+   "type": "word",
+   "statement": null,
+   "more": null,
+   "data": {
+    "word": "schnell",
+    "sentence": "Das Auto fährt schnell."
+   },
+   "importance": "key",
+   "scope": "core",
+   "origin": "extracted",
+   "source": {
+    "sourceId": "s1",
+    "part": "p1",
+    "where": "Seite 1"
+   },
+   "imageId": null,
+   "emoji": null
+  },
+  {
+   "id": "u-wort-zimmer",
+   "topic": "w",
+   "type": "word",
+   "statement": null,
+   "more": null,
+   "data": {
+    "word": "Zimmer",
+    "sentence": "Mein Zimmer ist aufgeräumt."
+   },
+   "importance": "key",
+   "scope": "core",
+   "origin": "extracted",
+   "source": {
+    "sourceId": "s1",
+    "part": "p1",
+    "where": "Seite 1"
+   },
+   "imageId": null,
+   "emoji": null
+  }
+ ],
+ "images": [],
+ "mockExam": {
+  "title": "Probetest Lernwörter Woche 12",
+  "count": 8
+ },
+ "report": {
+  "leftOut": [],
+  "flagged": [],
+  "sourceNotes": []
+ }
+}

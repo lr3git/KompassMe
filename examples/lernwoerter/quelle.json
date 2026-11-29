@@ -1,0 +1,46 @@
+{
+  "schema": "1.0",
+  "id": "lernwoerter-beispiel",
+  "title": "Lernwörter Woche 12",
+  "subtitle": "Beispiel: Wörter mit doppeltem Mitlaut, ie und ß",
+  "icon": "book",
+  "language": "de",
+  "locale": "de-AT",
+  "examDate": null,
+  "learner": { "band": "8-9", "grade": "3. Klasse Volksschule", "country": "AT" },
+  "settings": { "spelling": "strict" },
+  "meta": { "madeWith": "hand", "checked": true },
+  "sources": [
+    {
+      "id": "s1",
+      "kind": "photo",
+      "name": "Wortliste (Beispiel)",
+      "status": "readable",
+      "parts": [{ "id": "p1", "where": "Seite 1", "what": "Zwölf Lernwörter mit Beispielsätzen" }]
+    }
+  ],
+  "topics": [
+    {
+      "id": "w",
+      "name": "Lernwörter",
+      "units": [
+        {
+          "word": "Fahrrad",
+          "sentence": "Ich fahre mit dem Fahrrad zur Schule.",
+          "source": "s1/p1"
+        },
+        { "word": "Sonne", "sentence": "Die Sonne scheint warm.", "source": "s1/p1" },
+        { "word": "Wasser", "sentence": "Im Glas ist frisches Wasser.", "source": "s1/p1" },
+        { "word": "Biene", "sentence": "Die Biene sammelt Nektar.", "source": "s1/p1" },
+        { "word": "spielen", "sentence": "Wir spielen im Garten.", "source": "s1/p1" },
+        { "word": "Straße", "sentence": "Die Straße ist nass.", "source": "s1/p1" },
+        { "word": "groß", "sentence": "Der Baum ist sehr groß.", "source": "s1/p1" },
+        { "word": "Fuß", "sentence": "Mein Fuß tut weh.", "source": "s1/p1" },
+        { "word": "Himmel", "sentence": "Der Himmel ist blau.", "source": "s1/p1" },
+        { "word": "Tier", "sentence": "Der Hund ist ein Tier.", "source": "s1/p1" },
+        { "word": "schnell", "sentence": "Das Auto fährt schnell.", "source": "s1/p1" },
+        { "word": "Zimmer", "sentence": "Mein Zimmer ist aufgeräumt.", "source": "s1/p1" }
+      ]
+    }
+  ]
+}

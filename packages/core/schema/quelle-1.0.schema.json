@@ -1,0 +1,604 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://lr3git.github.io/KompassMe/schema/quelle-1.0.schema.json",
+  "title": "KompassMe Quelle 1.0",
+  "description": "The authoring format of a Lernpaket: what an AI chat, the Lern-Studio or a person writes. The app compiles it into a Pack.",
+  "type": "object",
+  "required": ["id", "title", "topics"],
+  "properties": {
+    "schema": {
+      "const": "1.0",
+      "description": "Format version. Files without it are treated as the older 0.2 and upgraded."
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9-]+$",
+      "description": "Short name of the pack: lowercase letters, digits and hyphens, e.g. \"weltreise-2026\"."
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Name shown to the child, e.g. \"Weltreise\"."
+    },
+    "subtitle": {
+      "type": "string",
+      "description": "One line under the title."
+    },
+    "icon": {
+      "enum": ["globe", "book", "star"],
+      "description": "Small picture on the shelf card."
+    },
+    "startTitle": {
+      "type": "string",
+      "description": "Optional heading on the start screen of this pack."
+    },
+    "language": {
+      "type": "string",
+      "description": "Language of the content, e.g. \"de\"."
+    },
+    "locale": {
+      "type": "string",
+      "description": "Regional variant, e.g. \"de-AT\"."
+    },
+    "created": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+      "description": "Day the pack was made."
+    },
+    "examDate": {
+      "type": ["string", "null"],
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+      "description": "Test date, or null. Parents can also set it in the app."
+    },
+    "promptVersion": {
+      "type": "string",
+      "description": "Version of the prompt that produced this file (prompt kit)."
+    },
+    "learner": {
+      "type": "object",
+      "description": "Who learns with it.",
+      "properties": {
+        "band": {
+          "enum": ["6-7", "8-9", "10-11", "12-14", "15+", "6-8", "9-11", "12-15", "16+"],
+          "description": "Age band. The last four are the old 0.2 names and are mapped to the new ones."
+        },
+        "age": {
+          "type": "integer",
+          "minimum": 5,
+          "maximum": 99,
+          "description": "Age in years; used to choose the band when \"band\" is missing."
+        },
+        "grade": {
+          "type": "string",
+          "description": "School grade in words, e.g. \"3. Klasse Volksschule\"."
+        },
+        "country": {
+          "type": "string",
+          "description": "Country code, e.g. \"AT\"."
+        }
+      }
+    },
+    "settings": {
+      "type": "object",
+      "properties": {
+        "spelling": {
+          "enum": ["lenient", "strict"],
+          "description": "lenient: small typos are forgiven (knowledge questions). strict: every letter counts (Lernwörter)."
+        },
+        "bonusDefault": {
+          "type": "boolean",
+          "description": "Bonus cards switched on from the start."
+        },
+        "bonusMaxShare": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 0.5,
+          "description": "Largest share of bonus cards in a session."
+        }
+      },
+      "description": "How answers are checked and how bonus cards are used."
+    },
+    "meta": {
+      "type": "object",
+      "properties": {
+        "madeWith": {
+          "type": "string",
+          "description": "studio, prompt-kit, cli or hand."
+        },
+        "checked": {
+          "type": "boolean",
+          "description": "true when a second reading or the parent checked the facts."
+        },
+        "promptVersion": {
+          "type": "string"
+        }
+      },
+      "description": "Where the pack comes from and whether it was checked."
+    },
+    "sources": {
+      "type": "array",
+      "description": "The material the pack was made from. Each source lists its parts, so coverage can be checked.",
+      "items": {
+        "type": "object",
+        "required": ["id", "name"],
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "e.g. \"s1\""
+          },
+          "kind": {
+            "enum": ["photo", "pdf", "link", "text", "other"]
+          },
+          "name": {
+            "type": "string",
+            "description": "e.g. \"Arbeitsblatt Bundesländer\""
+          },
+          "status": {
+            "enum": ["readable", "partly", "rejected"],
+            "description": "Could it be read?"
+          },
+          "note": {
+            "type": "string"
+          },
+          "parts": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["id", "what"],
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "description": "e.g. \"p1\""
+                },
+                "where": {
+                  "type": "string",
+                  "description": "e.g. \"Seite 1, oben\""
+                },
+                "what": {
+                  "type": "string",
+                  "description": "What is there, in a few words."
+                },
+                "skip": {
+                  "type": "string",
+                  "description": "Reason when this part is deliberately not taught."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "pools": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "description": "Named lists of wrong answers that several units share."
+    },
+    "relations": {
+      "type": "array",
+      "description": "Tables of pairs, e.g. state → capital. Each row is a unit with \"rel\".",
+      "items": {
+        "type": "object",
+        "required": ["id", "forward", "statement"],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "forward": {
+            "type": "string",
+            "description": "Question from left to right, with {a}, e.g. \"Was ist die Hauptstadt von {a}?\""
+          },
+          "backward": {
+            "type": "string",
+            "description": "Question from right to left, with {b}."
+          },
+          "statement": {
+            "type": "string",
+            "description": "The fact, with {a} and {b}."
+          },
+          "typeSide": {
+            "enum": ["a", "b"],
+            "description": "Which side the child may type at higher levels."
+          },
+          "table": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Column names, e.g. [\"Bundesland\", \"Hauptstadt\"]."
+          },
+          "poolA": {
+            "type": "string"
+          },
+          "poolB": {
+            "type": "string"
+          },
+          "extraA": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "extraB": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "idPrefix": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "groups": {
+      "type": "array",
+      "description": "Picture groups (units with \"group\" and \"label\") or group sets (units with \"group\", \"label\" and \"members\").",
+      "items": {
+        "type": "object",
+        "required": ["id"],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "prompt": {
+            "type": "string",
+            "description": "Question shown with the picture."
+          },
+          "pickPrompt": {
+            "type": "string",
+            "description": "Question with {label} where the child picks the right picture."
+          },
+          "statement": {
+            "type": "string",
+            "description": "The fact, with {label} (and {m} for sets)."
+          },
+          "labelPrompt": {
+            "type": "string"
+          },
+          "memberPrompt": {
+            "type": "string"
+          },
+          "multiPrompt": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "imageAlt": {
+            "type": "string",
+            "description": "Text for screen readers."
+          },
+          "extraLabels": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "idPrefix": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "topics": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "units"],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "hint": {
+            "type": "string"
+          },
+          "color": {
+            "type": "string"
+          },
+          "units": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/unit"
+            }
+          }
+        }
+      },
+      "description": "The topics of the test, each with its units."
+    },
+    "mockExam": {
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string"
+        },
+        "count": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "description": "The printable mock test: title and number of questions."
+    },
+    "report": {
+      "type": "object",
+      "description": "Notes from reading the material.",
+      "properties": {
+        "leftOut": {
+          "type": "array",
+          "description": "Parts that could not be read: {sourceId, part, where, reason}."
+        },
+        "flagged": {
+          "type": "array",
+          "description": "Doubts for the parent: {unitId, reason}."
+        },
+        "sourceNotes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "picture": {
+      "description": "A picture: a catalog id (shareable), a file (CLI), embedded data, or an own SVG drawing.",
+      "oneOf": [
+        {
+          "type": "string",
+          "description": "A file path, e.g. \"img/karte.jpg\" (CLI only)."
+        },
+        {
+          "type": "object",
+          "properties": {
+            "catalog": {
+              "type": "string",
+              "description": "Id from the KompassMe picture catalog."
+            },
+            "file": {
+              "type": "string"
+            },
+            "data": {
+              "type": "string",
+              "pattern": "^data:image/(png|jpeg|webp|gif);base64,",
+              "description": "Embedded picture."
+            },
+            "svg": {
+              "type": "string",
+              "description": "Own drawing as SVG markup (never written by an AI chat)."
+            },
+            "name": {
+              "type": "string"
+            },
+            "origin": {
+              "enum": ["own", "licensed", "source-photo"],
+              "description": "source-photo: cut from the material; makes the pack private."
+            },
+            "alt": {
+              "type": "string",
+              "description": "Text for screen readers."
+            },
+            "licence": {
+              "type": "string"
+            }
+          }
+        }
+      ]
+    },
+    "unit": {
+      "type": "object",
+      "description": "One thing to learn. The shape follows from the fields: rel → pair, group+label → picture, group+members → group set, items → order, members → set, word → Lernwort, skill → maths, otherwise fact.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Optional; made from the content when missing."
+        },
+        "statement": {
+          "type": "string",
+          "description": "The fact in one or two sentences, in own words."
+        },
+        "more": {
+          "type": "string",
+          "description": "A short extra, e.g. a memory aid."
+        },
+        "source": {
+          "type": "string",
+          "pattern": "^[^/]+(/[^/]+)?$",
+          "description": "Where it comes from, e.g. \"s1/p2\"."
+        },
+        "origin": {
+          "enum": ["extracted", "parent", "bonus-web"],
+          "description": "extracted: from the material (default); parent: added by the parent; bonus-web: extra knowledge."
+        },
+        "supporting": {
+          "type": "boolean",
+          "description": "true for side facts; they come after the key facts."
+        },
+        "bonus": {
+          "type": "boolean",
+          "description": "true for extra cards that never count for the test."
+        },
+        "image": {
+          "$ref": "#/$defs/picture"
+        },
+        "emoji": {
+          "type": "string"
+        },
+        "q": {
+          "type": "string",
+          "description": "fact: question"
+        },
+        "answer": {
+          "type": ["string", "number"],
+          "description": "fact: answer"
+        },
+        "accept": {
+          "description": "Other answers that count as right (list; for pairs {a: [...], b: [...]})."
+        },
+        "wrong": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 2,
+          "description": "fact: wrong options (3 or more)."
+        },
+        "pool": {
+          "type": "string",
+          "description": "fact: name of a list of wrong options under \"pools\"."
+        },
+        "gap": {
+          "type": "string",
+          "pattern": "___",
+          "description": "fact: sentence with ___ where the answer goes."
+        },
+        "tf": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["s", "ok"],
+            "properties": {
+              "s": {
+                "type": "string"
+              },
+              "ok": {
+                "type": "boolean"
+              }
+            }
+          },
+          "description": "true/false sentences."
+        },
+        "rel": {
+          "type": "string",
+          "description": "pair: id of the table."
+        },
+        "a": {
+          "type": "string"
+        },
+        "b": {
+          "type": "string"
+        },
+        "alt": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "group": {
+          "type": "string"
+        },
+        "label": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string",
+          "description": "set/order: name of the list."
+        },
+        "members": {
+          "type": "array",
+          "description": "set: what belongs to it."
+        },
+        "nonMembers": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "set: what does not."
+        },
+        "memberPrompt": {
+          "type": "string"
+        },
+        "nonMemberPrompt": {
+          "type": "string"
+        },
+        "multiPrompt": {
+          "type": "string"
+        },
+        "missingPrompt": {
+          "type": "string"
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "order: the items in the right order."
+        },
+        "prompts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["q", "i", "level"],
+            "properties": {
+              "q": {
+                "type": "string"
+              },
+              "i": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "level": {
+                "enum": [1, 2]
+              }
+            }
+          }
+        },
+        "orderPrompt": {
+          "type": "string"
+        },
+        "comparePrompt": {
+          "type": "string"
+        },
+        "word": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40,
+          "description": "Lernwort, spelled exactly right."
+        },
+        "sentence": {
+          "type": "string",
+          "description": "Lernwort: example sentence read aloud."
+        },
+        "skill": {
+          "enum": ["add", "sub", "mul", "div", "round", "place"],
+          "description": "maths: kind of task."
+        },
+        "max": {
+          "type": "integer",
+          "minimum": 10,
+          "maximum": 100000,
+          "description": "maths: largest number (add, sub, round, place)."
+        },
+        "carry": {
+          "enum": ["yes", "no", "mixed"],
+          "description": "maths: add/sub with carrying or borrowing: yes, no or mixed."
+        },
+        "tables": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20
+          },
+          "description": "maths: which times tables, e.g. [7, 8] (mul, div)."
+        },
+        "remainder": {
+          "enum": ["yes", "no", "mixed"],
+          "description": "maths: division with remainder: yes, no or mixed."
+        },
+        "to": {
+          "enum": [10, 100, 1000],
+          "description": "maths: round to 10, 100 or 1000."
+        }
+      }
+    }
+  }
+}

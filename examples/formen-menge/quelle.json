@@ -1,0 +1,36 @@
+{
+  "schema": "1.0",
+  "id": "beispiel-menge",
+  "title": "Säugetiere",
+  "subtitle": "Beispiel für die Form „Menge“",
+  "learner": { "band": "10-11" },
+  "meta": { "madeWith": "hand", "checked": true },
+  "sources": [
+    {
+      "id": "s1",
+      "kind": "other",
+      "name": "Eigener Text",
+      "status": "readable",
+      "parts": [{ "id": "p1", "what": "Säugetiere und andere Tiere" }]
+    }
+  ],
+  "topics": [
+    {
+      "id": "s",
+      "name": "Säugetiere",
+      "units": [
+        {
+          "id": "saeugetiere",
+          "name": "Säugetiere",
+          "members": ["Hund", "Delfin", "Fledermaus", "Kuh"],
+          "nonMembers": ["Huhn", "Forelle", "Frosch", "Biene", "Eidechse"],
+          "memberPrompt": "Welches Tier ist ein Säugetier?",
+          "nonMemberPrompt": "Welches Tier ist KEIN Säugetier?",
+          "multiPrompt": "Welche Tiere sind Säugetiere? Tippe alle an.",
+          "statement": "Hund, Delfin, Fledermaus und Kuh sind Säugetiere: Ihre Jungen trinken Milch.",
+          "source": "s1/p1"
+        }
+      ]
+    }
+  ]
+}

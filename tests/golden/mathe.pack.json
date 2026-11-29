@@ -1,0 +1,171 @@
+{
+ "schema": "1.0",
+ "pack": {
+  "id": "mathe-beispiel",
+  "title": "Einmaleins und Plus",
+  "subtitle": "Beispiel: 7er- und 8er-Reihe, Plus bis 1000, Dividieren",
+  "language": "de",
+  "locale": "de-AT",
+  "created": "2026-11-29",
+  "examDate": null,
+  "icon": "star",
+  "private": false,
+  "settings": {
+   "spelling": "lenient",
+   "bonusDefault": false,
+   "bonusMaxShare": 0.2
+  },
+  "meta": {
+   "madeWith": "hand",
+   "checked": true
+  }
+ },
+ "learner": {
+  "band": "8-9",
+  "grade": "3. Klasse Volksschule",
+  "country": "AT",
+  "readingLevel": "band-default",
+  "needs": []
+ },
+ "sources": [
+  {
+   "id": "s1",
+   "kind": "other",
+   "name": "Material",
+   "status": "readable"
+  }
+ ],
+ "topics": [
+  {
+   "id": "m",
+   "name": "Rechnen"
+  }
+ ],
+ "pools": {},
+ "relations": [],
+ "groups": [],
+ "units": [
+  {
+   "id": "u-mul-7-8",
+   "topic": "m",
+   "type": "skill",
+   "statement": null,
+   "more": null,
+   "data": {
+    "skill": "mul",
+    "tables": [
+     7,
+     8
+    ]
+   },
+   "importance": "key",
+   "scope": "core",
+   "origin": "parent",
+   "source": null,
+   "imageId": null,
+   "emoji": null
+  },
+  {
+   "id": "u-div-7-8-no",
+   "topic": "m",
+   "type": "skill",
+   "statement": null,
+   "more": null,
+   "data": {
+    "skill": "div",
+    "tables": [
+     7,
+     8
+    ],
+    "remainder": "no"
+   },
+   "importance": "key",
+   "scope": "core",
+   "origin": "parent",
+   "source": null,
+   "imageId": null,
+   "emoji": null
+  },
+  {
+   "id": "u-add-1000-mixed",
+   "topic": "m",
+   "type": "skill",
+   "statement": null,
+   "more": null,
+   "data": {
+    "skill": "add",
+    "max": 1000,
+    "carry": "mixed"
+   },
+   "importance": "key",
+   "scope": "core",
+   "origin": "parent",
+   "source": null,
+   "imageId": null,
+   "emoji": null
+  },
+  {
+   "id": "u-sub-100-mixed",
+   "topic": "m",
+   "type": "skill",
+   "statement": null,
+   "more": null,
+   "data": {
+    "skill": "sub",
+    "max": 100,
+    "carry": "mixed"
+   },
+   "importance": "key",
+   "scope": "core",
+   "origin": "parent",
+   "source": null,
+   "imageId": null,
+   "emoji": null
+  },
+  {
+   "id": "u-round-1000-10",
+   "topic": "m",
+   "type": "skill",
+   "statement": null,
+   "more": null,
+   "data": {
+    "skill": "round",
+    "to": 10,
+    "max": 1000
+   },
+   "importance": "key",
+   "scope": "core",
+   "origin": "parent",
+   "source": null,
+   "imageId": null,
+   "emoji": null
+  },
+  {
+   "id": "u-place-1000",
+   "topic": "m",
+   "type": "skill",
+   "statement": null,
+   "more": null,
+   "data": {
+    "skill": "place",
+    "max": 1000
+   },
+   "importance": "supporting",
+   "scope": "core",
+   "origin": "parent",
+   "source": null,
+   "imageId": null,
+   "emoji": null
+  }
+ ],
+ "images": [],
+ "mockExam": {
+  "title": "Probetest Einmaleins und Plus",
+  "count": 8
+ },
+ "report": {
+  "leftOut": [],
+  "flagged": [],
+  "sourceNotes": []
+ }
+}

@@ -8,7 +8,7 @@ Quizzes, Lernwörter (spelling) and maths practice, with a plan that leads up to
 > Kostenlose Lern-App für Kinder: macht aus Schulstoff tägliche Übungen, Quiz, Lernwörter- und
 > Mathe-Training. Alles bleibt auf dem Gerät.
 
-Status: **in development** (milestone M0 – project setup). Nothing here is ready for use yet.
+Status: **in development** – the core is done (milestone M1); the app comes in milestone M3.
 
 ## Privacy promise
 
@@ -39,7 +39,13 @@ npm install
 npm run check     # lint, typecheck, unit tests, content guard, build
 npm run serve     # serve the built app on http://localhost:4173
 npm run e2e       # end-to-end tests (needs: npx playwright install)
+
+# Build a Lernpaket from a folder with quelle.json (and pictures):
+node cli/src/main.ts build examples/sonnensystem --out /tmp/out
 ```
+
+The content format is described in `packages/core/schema/` (JSON Schema, every field documented);
+`examples/` has one small pack for every kind of unit.
 
 ## Licences
 

@@ -1,0 +1,38 @@
+{
+  "schema": "1.0",
+  "id": "beispiel-reihenfolge",
+  "title": "Vom Ei zum Frosch",
+  "subtitle": "Beispiel für die Form „Reihenfolge“",
+  "learner": { "band": "8-9" },
+  "meta": { "madeWith": "hand", "checked": true },
+  "sources": [
+    {
+      "id": "s1",
+      "kind": "other",
+      "name": "Eigener Text",
+      "status": "readable",
+      "parts": [{ "id": "p1", "what": "Entwicklung des Frosches" }]
+    }
+  ],
+  "topics": [
+    {
+      "id": "f",
+      "name": "Frosch",
+      "units": [
+        {
+          "id": "frosch",
+          "name": "Vom Laich zum Frosch",
+          "items": ["Laich", "Kaulquappe", "Kaulquappe mit Beinen", "Jungfrosch", "Frosch"],
+          "prompts": [
+            { "q": "Womit beginnt die Entwicklung des Frosches?", "i": 0, "level": 1 },
+            { "q": "Was schlüpft aus dem Laich?", "i": 1, "level": 1 },
+            { "q": "Was kommt nach der Kaulquappe mit Beinen?", "i": 3, "level": 2 }
+          ],
+          "orderPrompt": "Ordne die Entwicklung des Frosches. Tippe der Reihe nach.",
+          "statement": "Aus dem Laich schlüpft die Kaulquappe; sie bekommt Beine, wird zum Jungfrosch und dann zum Frosch.",
+          "source": "s1/p1"
+        }
+      ]
+    }
+  ]
+}

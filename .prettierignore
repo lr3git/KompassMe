@@ -4,3 +4,5 @@ package-lock.json
 docs
 playwright-report
 test-results
+tests/golden
+cli/dist

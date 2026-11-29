@@ -7,3 +7,4 @@ test-results/
 # Real school material and private packs never belong in this repository.
 private/
 *.private.lernpaket
+cli/dist/

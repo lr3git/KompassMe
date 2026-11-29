@@ -1,0 +1,26 @@
+{
+  "schema": "1.0",
+  "id": "mathe-beispiel",
+  "title": "Einmaleins und Plus",
+  "subtitle": "Beispiel: 7er- und 8er-Reihe, Plus bis 1000, Dividieren",
+  "icon": "star",
+  "language": "de",
+  "locale": "de-AT",
+  "examDate": null,
+  "learner": { "band": "8-9", "grade": "3. Klasse Volksschule", "country": "AT" },
+  "meta": { "madeWith": "hand", "checked": true },
+  "topics": [
+    {
+      "id": "m",
+      "name": "Rechnen",
+      "units": [
+        { "skill": "mul", "tables": [7, 8], "origin": "parent" },
+        { "skill": "div", "tables": [7, 8], "remainder": "no", "origin": "parent" },
+        { "skill": "add", "max": 1000, "carry": "mixed", "origin": "parent" },
+        { "skill": "sub", "max": 100, "carry": "mixed", "origin": "parent" },
+        { "skill": "round", "to": 10, "max": 1000, "origin": "parent" },
+        { "skill": "place", "max": 1000, "origin": "parent", "supporting": true }
+      ]
+    }
+  ]
+}

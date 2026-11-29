@@ -1,0 +1,100 @@
+{
+ "schema": "1.0",
+ "pack": {
+  "id": "beispiel-menge",
+  "title": "Säugetiere",
+  "subtitle": "Beispiel für die Form „Menge“",
+  "language": "de",
+  "locale": "de-AT",
+  "created": "2026-11-29",
+  "examDate": null,
+  "icon": "book",
+  "private": false,
+  "settings": {
+   "spelling": "lenient",
+   "bonusDefault": false,
+   "bonusMaxShare": 0.2
+  },
+  "meta": {
+   "madeWith": "hand",
+   "checked": true
+  }
+ },
+ "learner": {
+  "band": "10-11",
+  "grade": "",
+  "country": "AT",
+  "readingLevel": "band-default",
+  "needs": []
+ },
+ "sources": [
+  {
+   "id": "s1",
+   "kind": "other",
+   "name": "Eigener Text",
+   "status": "readable",
+   "parts": [
+    {
+     "id": "p1",
+     "what": "Säugetiere und andere Tiere"
+    }
+   ]
+  }
+ ],
+ "topics": [
+  {
+   "id": "s",
+   "name": "Säugetiere"
+  }
+ ],
+ "pools": {},
+ "relations": [],
+ "groups": [],
+ "units": [
+  {
+   "id": "u-saeugetiere",
+   "topic": "s",
+   "type": "set",
+   "statement": "Hund, Delfin, Fledermaus und Kuh sind Säugetiere: Ihre Jungen trinken Milch.",
+   "more": null,
+   "data": {
+    "name": "Säugetiere",
+    "members": [
+     "Hund",
+     "Delfin",
+     "Fledermaus",
+     "Kuh"
+    ],
+    "nonMembers": [
+     "Huhn",
+     "Forelle",
+     "Frosch",
+     "Biene",
+     "Eidechse"
+    ],
+    "memberPrompt": "Welches Tier ist ein Säugetier?",
+    "nonMemberPrompt": "Welches Tier ist KEIN Säugetier?",
+    "multiPrompt": "Welche Tiere sind Säugetiere? Tippe alle an."
+   },
+   "importance": "key",
+   "scope": "core",
+   "origin": "extracted",
+   "source": {
+    "sourceId": "s1",
+    "part": "p1"
+   },
+   "imageId": null,
+   "emoji": null
+  }
+ ],
+ "images": [],
+ "mockExam": {
+  "title": "Probetest Säugetiere",
+  "count": 8
+ },
+ "report": {
+  "leftOut": [],
+  "flagged": [],
+  "sourceNotes": []
+ }
+}
