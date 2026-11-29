@@ -1,0 +1,39 @@
+{
+  "name": "kompassme",
+  "private": true,
+  "version": "0.0.0",
+  "description": "KompassMe – a free, offline-first learning app for children. Content stays on the device.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "workspaces": [
+    "packages/*",
+    "apps/*",
+    "cli"
+  ],
+  "scripts": {
+    "build": "npm run build -w @kompassme/reader",
+    "test": "node --test \"packages/*/test/**/*.test.ts\" \"tests/unit/**/*.test.mjs\"",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "guard": "node scripts/content-guard.mjs",
+    "serve": "node scripts/serve.mjs apps/reader/dist 4173",
+    "e2e": "playwright test",
+    "check": "npm run lint && npm run typecheck && npm test && npm run guard && npm run build"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@playwright/test": "^1.65.1",
+    "@types/node": "^26.6.11",
+    "esbuild": "^0.28.2",
+    "eslint": "^10.16.0",
+    "globals": "^17.14.0",
+    "prettier": "^3.10.1",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.74.0"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "name": "@kompassme/core",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Shared core: schema, compiler, validator, question engine, planner, checks, progress.",
+  "exports": {
+    ".": "./src/index.ts"
+  }
+}

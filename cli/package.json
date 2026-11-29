@@ -1,0 +1,10 @@
+{
+  "name": "@kompassme/cli",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Command line: create and build Lernpakete from a folder (milestone M1).",
+  "bin": {
+    "kompassme": "./src/main.ts"
+  }
+}

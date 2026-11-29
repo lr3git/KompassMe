@@ -1,0 +1,10 @@
+{
+  "name": "@kompassme/pictures",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Picture catalog: own drawings and openly licensed sets, each with origin and licence.",
+  "files": [
+    "index.json",
+    "svg"
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "name": "@kompassme/studio",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Lern-Studio: a Claude artifact that turns photos of school material into a checked Lernpaket (milestone M5)."
+}

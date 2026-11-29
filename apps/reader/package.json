@@ -1,0 +1,13 @@
+{
+  "name": "@kompassme/reader",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "The KompassMe app for children (milestone M3). Static site, offline after the first visit.",
+  "scripts": {
+    "build": "node build.mjs"
+  },
+  "dependencies": {
+    "preact": "^10.24.0"
+  }
+}

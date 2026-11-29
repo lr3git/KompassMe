@@ -1,0 +1,10 @@
+{
+  "name": "@kompassme/ui",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Design tokens, components and interface strings shared by the app and the studio.",
+  "exports": {
+    ".": "./src/index.ts"
+  }
+}
