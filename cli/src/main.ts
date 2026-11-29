@@ -109,7 +109,7 @@ export function build(dir: string, opts: { out?: string; today?: string } = {}):
       level: 'warning',
       where: 'Zweitlesung',
       message:
-        'The second reading has not been done. Give zweitlesung.md and the material to an independent reader.',
+        'Die Zweitlesung fehlt noch. Gib zweitlesung.md und das Material an eine unabhängige Leserin oder einen Leser (zum Beispiel einen neuen Claude-Chat).',
     });
   const ctx = { today, coverage, second, warnings, overlap };
   const write = (name: string, text: string) => {
