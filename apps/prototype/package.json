@@ -1,0 +1,13 @@
+{
+  "name": "@kompassme/prototype",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Clickable design prototype (milestone M2): fake data, nothing is saved.",
+  "scripts": {
+    "build": "node build.mjs"
+  },
+  "dependencies": {
+    "preact": "^10.24.0"
+  }
+}

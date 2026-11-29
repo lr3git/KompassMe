@@ -8,7 +8,7 @@ export default defineConfig({
   reporter: process.env.CI ? 'github' : 'list',
   use: { baseURL: 'http://localhost:4173' },
   webServer: {
-    command: 'node scripts/serve.mjs apps/reader/dist 4173',
+    command: 'node scripts/serve.mjs site 4173',
     url: 'http://localhost:4173',
     reuseExistingServer: !process.env.CI,
   },

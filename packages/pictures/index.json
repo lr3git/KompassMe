@@ -1,1 +1,294 @@
-{ "version": 1, "pictures": [] }
+{
+  "version": 1,
+  "style": "Simple shapes, 2 px outlines, KompassMe colours. Drawn from facts, never traced.",
+  "pictures": [
+    {
+      "id": "flagge-oesterreich",
+      "label": "Flagge von Österreich",
+      "category": "Flaggen",
+      "tags": ["Österreich", "Flagge", "rot-weiß-rot"],
+      "file": "svg/flagge-oesterreich.svg",
+      "origin": "own",
+      "licence": "CC-BY-4.0"
+    },
+    {
+      "id": "flagge-wien",
+      "label": "Landesflagge Wien",
+      "category": "Flaggen",
+      "tags": ["Wien", "Bundesland", "Flagge", "Landesfarben"],
+      "file": "svg/flagge-wien.svg",
+      "origin": "own",
+      "licence": "CC-BY-4.0"
+    },
+    {
+      "id": "flagge-niederoesterreich",
+      "label": "Landesflagge Niederösterreich",
+      "category": "Flaggen",
+      "tags": ["Niederösterreich", "Bundesland", "Flagge", "Landesfarben"],
+      "file": "svg/flagge-niederoesterreich.svg",
+      "origin": "own",
+      "licence": "CC-BY-4.0"
+    },
+    {
+      "id": "flagge-oberoesterreich",
+      "label": "Landesflagge Oberösterreich",
+      "category": "Flaggen",
+      "tags": ["Oberösterreich", "Bundesland", "Flagge", "Landesfarben"],
+      "file": "svg/flagge-oberoesterreich.svg",
+      "origin": "own",
+      "licence": "CC-BY-4.0"
+    },
+    {
+      "id": "flagge-salzburg",
+      "label": "Landesflagge Salzburg",
+      "category": "Flaggen",
+      "tags": ["Salzburg", "Bundesland", "Flagge", "Landesfarben"],
+      "file": "svg/flagge-salzburg.svg",
+      "origin": "own",
+      "licence": "CC-BY-4.0"
+    },
+    {
+      "id": "flagge-tirol",
+      "label": "Landesflagge Tirol",
+      "category": "Flaggen",
+      "tags": ["Tirol", "Bundesland", "Flagge", "Landesfarben"],
+      "file": "svg/flagge-tirol.svg",
+      "origin": "own",
+      "licence": "CC-BY-4.0"
+    },
+    {
+      "id": "flagge-vorarlberg",
+      "label": "Landesflagge Vorarlberg",
+      "category": "Flaggen",
+      "tags": ["Vorarlberg", "Bundesland", "Flagge", "Landesfarben"],
+      "file": "svg/flagge-vorarlberg.svg",
+      "origin": "own",
+      "licence": "CC-BY-4.0"
+    },
+    {
+      "id": "flagge-kaernten",
+      "label": "Landesflagge Kärnten",
+      "category": "Flaggen",
+      "tags": ["Kärnten", "Bundesland", "Flagge", "Landesfarben"],
+      "file": "svg/flagge-kaernten.svg",
+      "origin": "own",
+      "licence": "CC-BY-4.0"
+    },
+    {
+      "id": "flagge-steiermark",
+      "label": "Landesflagge Steiermark",
+      "category": "Flaggen",
+      "tags": ["Steiermark", "Bundesland", "Flagge", "Landesfarben"],
+      "file": "svg/flagge-steiermark.svg",
+      "origin": "own",
+      "licence": "CC-BY-4.0"
+    },
+    {
+      "id": "flagge-burgenland",
+      "label": "Landesflagge Burgenland",
+      "category": "Flaggen",
+      "tags": ["Burgenland", "Bundesland", "Flagge", "Landesfarben"],
+      "file": "svg/flagge-burgenland.svg",
+      "origin": "own",
+      "licence": "CC-BY-4.0"
+    },
+    {
+      "id": "karte-oesterreich",
+      "label": "Umriss von Österreich",
+      "category": "Österreich",
+      "tags": ["Österreich", "Karte", "Umriss"],
+      "file": "svg/karte-oesterreich.svg",
+      "origin": "own",
+      "licence": "CC-BY-4.0"
+    },
+    {
+      "id": "kompass",
+      "label": "Kompass mit den vier Himmelsrichtungen",
+      "category": "Himmelsrichtungen",
+      "tags": ["Kompass", "Norden", "Osten", "Süden", "Westen"],
+      "file": "svg/kompass.svg",
+      "origin": "own",
+      "licence": "CC-BY-4.0"
+    },
+    {
+      "id": "richtung-norden",
+      "label": "Pfeil nach Norden",
+      "category": "Himmelsrichtungen",
+      "tags": ["Norden", "Himmelsrichtung", "Pfeil"],
+      "file": "svg/richtung-norden.svg",
+      "origin": "own",
+      "licence": "CC-BY-4.0"
+    },
+    {
+      "id": "richtung-osten",
+      "label": "Pfeil nach Osten",
+      "category": "Himmelsrichtungen",
+      "tags": ["Osten", "Himmelsrichtung", "Pfeil"],
+      "file": "svg/richtung-osten.svg",
+      "origin": "own",
+      "licence": "CC-BY-4.0"
+    },
+    {
+      "id": "richtung-sueden",
+      "label": "Pfeil nach Süden",
+      "category": "Himmelsrichtungen",
+      "tags": ["Süden", "Himmelsrichtung", "Pfeil"],
+      "file": "svg/richtung-sueden.svg",
+      "origin": "own",
+      "licence": "CC-BY-4.0"
+    },
+    {
+      "id": "richtung-westen",
+      "label": "Pfeil nach Westen",
+      "category": "Himmelsrichtungen",
+      "tags": ["Westen", "Himmelsrichtung", "Pfeil"],
+      "file": "svg/richtung-westen.svg",
+      "origin": "own",
+      "licence": "CC-BY-4.0"
+    },
+    {
+      "id": "sonne",
+      "label": "Sonne",
+      "category": "Weltall",
+      "tags": ["Sonne", "Stern"],
+      "file": "svg/sonne.svg",
+      "origin": "own",
+      "licence": "CC-BY-4.0"
+    },
+    {
+      "id": "planet-merkur",
+      "label": "Planet Merkur",
+      "category": "Weltall",
+      "tags": ["Merkur", "Planet", "Sonnensystem"],
+      "file": "svg/planet-merkur.svg",
+      "origin": "own",
+      "licence": "CC-BY-4.0"
+    },
+    {
+      "id": "planet-venus",
+      "label": "Planet Venus",
+      "category": "Weltall",
+      "tags": ["Venus", "Planet", "Sonnensystem"],
+      "file": "svg/planet-venus.svg",
+      "origin": "own",
+      "licence": "CC-BY-4.0"
+    },
+    {
+      "id": "planet-erde",
+      "label": "Planet Erde",
+      "category": "Weltall",
+      "tags": ["Erde", "Planet", "Sonnensystem"],
+      "file": "svg/planet-erde.svg",
+      "origin": "own",
+      "licence": "CC-BY-4.0"
+    },
+    {
+      "id": "planet-mars",
+      "label": "Planet Mars",
+      "category": "Weltall",
+      "tags": ["Mars", "Planet", "Sonnensystem"],
+      "file": "svg/planet-mars.svg",
+      "origin": "own",
+      "licence": "CC-BY-4.0"
+    },
+    {
+      "id": "planet-jupiter",
+      "label": "Planet Jupiter",
+      "category": "Weltall",
+      "tags": ["Jupiter", "Planet", "Sonnensystem"],
+      "file": "svg/planet-jupiter.svg",
+      "origin": "own",
+      "licence": "CC-BY-4.0"
+    },
+    {
+      "id": "planet-saturn",
+      "label": "Planet Saturn",
+      "category": "Weltall",
+      "tags": ["Saturn", "Planet", "Sonnensystem"],
+      "file": "svg/planet-saturn.svg",
+      "origin": "own",
+      "licence": "CC-BY-4.0"
+    },
+    {
+      "id": "planet-uranus",
+      "label": "Planet Uranus",
+      "category": "Weltall",
+      "tags": ["Uranus", "Planet", "Sonnensystem"],
+      "file": "svg/planet-uranus.svg",
+      "origin": "own",
+      "licence": "CC-BY-4.0"
+    },
+    {
+      "id": "planet-neptun",
+      "label": "Planet Neptun",
+      "category": "Weltall",
+      "tags": ["Neptun", "Planet", "Sonnensystem"],
+      "file": "svg/planet-neptun.svg",
+      "origin": "own",
+      "licence": "CC-BY-4.0"
+    },
+    {
+      "id": "mond-vollmond",
+      "label": "Vollmond",
+      "category": "Weltall",
+      "tags": ["Mond", "Mondphase", "Vollmond"],
+      "file": "svg/mond-vollmond.svg",
+      "origin": "own",
+      "licence": "CC-BY-4.0"
+    },
+    {
+      "id": "mond-neumond",
+      "label": "Neumond",
+      "category": "Weltall",
+      "tags": ["Mond", "Mondphase", "Neumond"],
+      "file": "svg/mond-neumond.svg",
+      "origin": "own",
+      "licence": "CC-BY-4.0"
+    },
+    {
+      "id": "mond-halbmond-zunehmend",
+      "label": "Zunehmender Halbmond",
+      "category": "Weltall",
+      "tags": ["Mond", "Mondphase", "zunehmend", "Halbmond"],
+      "file": "svg/mond-halbmond-zunehmend.svg",
+      "origin": "own",
+      "licence": "CC-BY-4.0"
+    },
+    {
+      "id": "mond-halbmond-abnehmend",
+      "label": "Abnehmender Halbmond",
+      "category": "Weltall",
+      "tags": ["Mond", "Mondphase", "abnehmend", "Halbmond"],
+      "file": "svg/mond-halbmond-abnehmend.svg",
+      "origin": "own",
+      "licence": "CC-BY-4.0"
+    },
+    {
+      "id": "tier-fisch",
+      "label": "Fisch",
+      "category": "Tiere",
+      "tags": ["Fisch", "Tier", "Wasser"],
+      "file": "svg/tier-fisch.svg",
+      "origin": "own",
+      "licence": "CC-BY-4.0"
+    },
+    {
+      "id": "tier-vogel",
+      "label": "Vogel",
+      "category": "Tiere",
+      "tags": ["Vogel", "Tier", "Federn"],
+      "file": "svg/tier-vogel.svg",
+      "origin": "own",
+      "licence": "CC-BY-4.0"
+    },
+    {
+      "id": "tier-schmetterling",
+      "label": "Schmetterling",
+      "category": "Tiere",
+      "tags": ["Schmetterling", "Insekt", "Tier"],
+      "file": "svg/tier-schmetterling.svg",
+      "origin": "own",
+      "licence": "CC-BY-4.0"
+    }
+  ]
+}

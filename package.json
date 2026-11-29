@@ -14,14 +14,14 @@
     "cli"
   ],
   "scripts": {
-    "build": "npm run build -w @kompassme/reader",
+    "build": "npm run build -w @kompassme/reader && npm run build -w @kompassme/prototype && node scripts/assemble-site.mjs",
     "test": "node --test \"packages/*/test/**/*.test.ts\" \"cli/test/**/*.test.ts\" \"tests/unit/**/*.test.mjs\"",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "lint": "eslint .",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "guard": "node scripts/content-guard.mjs",
-    "serve": "node scripts/serve.mjs apps/reader/dist 4173",
+    "serve": "node scripts/serve.mjs site 4173",
     "e2e": "playwright test",
     "check": "npm run lint && npm run typecheck && npm test && npm run guard && npm run build",
     "build:cli": "esbuild cli/src/main.ts --bundle --platform=node --format=esm --target=node22 --outfile=cli/dist/kompassme.mjs",

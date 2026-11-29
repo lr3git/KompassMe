@@ -5,6 +5,10 @@
   "type": "module",
   "description": "Design tokens, components and interface strings shared by the app and the studio.",
   "exports": {
-    ".": "./src/index.ts"
+    ".": "./src/index.ts",
+    "./kit.css": "./src/kit.css"
+  },
+  "dependencies": {
+    "preact": "^10.24.0"
   }
 }

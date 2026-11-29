@@ -11,7 +11,15 @@
     "allowImportingTsExtensions": true,
     "verbatimModuleSyntax": true,
     "skipLibCheck": true,
-    "types": ["node"]
+    "types": ["node"],
+    "resolveJsonModule": true
   },
-  "include": ["packages/*/src", "packages/*/test", "apps/*/src", "cli/src"]
+  "include": [
+    "packages/*/src",
+    "packages/*/test",
+    "packages/pictures/*.ts",
+    "apps/*/src",
+    "cli/src",
+    "cli/test"
+  ]
 }

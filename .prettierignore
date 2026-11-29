@@ -6,3 +6,6 @@ playwright-report
 test-results
 tests/golden
 cli/dist
+site
+apps/prototype/dist-single
+packages/pictures/svgs.generated.ts

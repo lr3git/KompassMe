@@ -8,3 +8,5 @@ test-results/
 private/
 *.private.lernpaket
 cli/dist/
+site/
+apps/prototype/dist-single/
