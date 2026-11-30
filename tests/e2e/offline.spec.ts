@@ -28,6 +28,8 @@ test('the single file opens from disk and keeps working', async ({ page, browser
   page.on('request', (r) => requests.push(r.url()));
   await page.goto(file + '?heute=2026-12-01');
   await setup(page);
+  // give the browser a moment to finish writing before the page goes away
+  await page.waitForTimeout(500);
   await page.reload();
   await expect(page.getByRole('heading', { name: 'Hallo Mia!' })).toBeVisible();
   expect(requests.filter((u) => !u.startsWith('file:') && !u.startsWith('data:'))).toEqual([]);
