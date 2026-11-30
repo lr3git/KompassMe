@@ -680,6 +680,9 @@
   padding: 8px 0;
   border-top: 1px solid var(--line);
 }
+.kidrow label {
+  white-space: nowrap;
+}
 .kidrow:first-of-type {
   border-top: none;
 }
@@ -722,4 +725,10 @@
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+}
+.steps {
+  margin: 0;
+  padding-left: 1.4em;
+  display: grid;
+  gap: 4px;
 }

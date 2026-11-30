@@ -220,6 +220,11 @@ export function QuestionView({
   }, [showWord]);
   const lenient = entry.pack.pack.settings.spelling !== 'strict';
   const inputRef = useRef<HTMLInputElement>(null);
+  const feedbackRef = useRef<HTMLDivElement>(null);
+  // after an answer the "Weiter" button takes the focus, so Enter moves on
+  useEffect(() => {
+    if (result) feedbackRef.current?.querySelector('button')?.focus();
+  }, [result]);
   const submit = (input: string | string[]) => {
     const r = check(q, input, lenient);
     setResult(r);
@@ -516,6 +521,7 @@ export function QuestionView({
       {body}
       {result && (
         <div
+          ref={feedbackRef}
           class={`k-feedback ${result.ok ? 'k-feedback--right' : 'k-feedback--try'}`}
           role="status"
         >
@@ -535,7 +541,7 @@ export function QuestionView({
                 : `${de.theAnswer} ${answerText(q)}. ${q.format === 'number' || q.explain === answerText(q) ? '' : q.explain || ''}`}
             </span>
           </div>
-          <Button big variant={result.ok ? 'good' : 'primary'} autoFocus onClick={onDone}>
+          <Button big variant={result.ok ? 'good' : 'primary'} onClick={onDone}>
             {de.next}
           </Button>
         </div>

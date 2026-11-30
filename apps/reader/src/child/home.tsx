@@ -15,14 +15,15 @@ import { flame, practisedDays, shelfFor, solidShare } from '../learn.ts';
 import { Avatar } from '../picture.tsx';
 import { planRound } from './session.tsx';
 
-const ICONS: Record<string, IconName> = {
-  planet: 'planet',
-  book: 'pen',
-  pen: 'pen',
-  plus: 'plus',
-  map: 'map',
+/** Shelf icon: Lernwörter get a pen, maths a plus, geography a map, everything else a star. */
+export const packIcon = (e: ShelfEntry): IconName => {
+  const us = e.pack.units;
+  if (us.length && us.every((u) => u.type === 'word')) return 'pen';
+  if (us.length && us.every((u) => u.type === 'skill')) return 'plus';
+  if (e.pack.pack.icon === 'globe') return 'map';
+  if (e.pack.pack.icon === 'book') return 'doc';
+  return 'star';
 };
-export const packIcon = (e: ShelfEntry): IconName => ICONS[e.pack.pack.icon] || 'star';
 const TINTS = [
   ['#DDEBF7', '#2A5C8F'],
   ['#FBE7D6', '#B4561C'],

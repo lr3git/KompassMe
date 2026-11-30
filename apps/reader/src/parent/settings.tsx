@@ -39,6 +39,7 @@ export function Settings({ onToast }: { onToast: (t: string) => void }) {
       <Kids onEdit={(child) => setForm({ child })} onAdd={() => setForm({})} onToast={onToast} />
       <Backup onToast={onToast} />
       <Voice />
+      <Install />
       <Card class="stack gap8">
         <h2 class="h2">Über KompassMe</h2>
         <p class="muted small">
@@ -272,6 +273,54 @@ function Voice() {
           Stimme testen
         </Button>
       </div>
+    </Card>
+  );
+}
+
+/** How to put the app on the home screen, and the file for computers without internet. */
+function Install() {
+  const standalone =
+    matchMedia?.('(display-mode: standalone)').matches ||
+    (navigator as Navigator & { standalone?: boolean }).standalone === true;
+  const fromFile = location.protocol === 'file:';
+  return (
+    <Card class="stack gap8">
+      <h2 class="h2 row gap8 center-y">
+        <Icon name="download" /> Ohne Internet lernen
+      </h2>
+      {standalone ? (
+        <p class="muted small">
+          KompassMe ist auf dem Home-Bildschirm und funktioniert auch ohne Internet.
+        </p>
+      ) : fromFile ? (
+        <p class="muted small">
+          Du nutzt die Datei-Version. Sie läuft ohne Internet; der Fortschritt bleibt in diesem
+          Browser auf diesem Computer.
+        </p>
+      ) : (
+        <>
+          <p class="muted small">
+            Nach dem ersten Öffnen funktioniert KompassMe auch ohne Internet. Am iPad kommt es so
+            auf den Home-Bildschirm:
+          </p>
+          <ol class="small steps">
+            <li>In Safari oben auf das Teilen-Symbol tippen (Quadrat mit Pfeil).</li>
+            <li>„Zum Home-Bildschirm“ wählen und „Hinzufügen“ tippen.</li>
+            <li>Ab jetzt KompassMe über das Kompass-Symbol öffnen.</li>
+          </ol>
+          <p class="muted small">
+            Achtung: Die App am Home-Bildschirm hat ihren eigenen Speicher. Wer vorher in Safari
+            geübt hat, macht dort eine Familien-Sicherung und holt sie in der App zurück.
+          </p>
+          <p class="small">
+            Für einen Computer ohne Internet:{' '}
+            <a href="./kompassme-offline.html" download>
+              KompassMe als eine Datei herunterladen
+            </a>
+            .
+          </p>
+        </>
+      )}
     </Card>
   );
 }

@@ -55,9 +55,11 @@ function Screens() {
   useEffect(() => {
     if (childId && !child) {
       setChildId(kids.length === 1 ? kids[0].id : null);
-      go(kids.length === 1 ? { s: 'home', view: 'today' } : { s: 'who' });
+      // stay in "Für Eltern" (e.g. after restoring a backup); otherwise back to the start
+      if (nav.s !== 'parent' && nav.s !== 'gate')
+        go(kids.length === 1 ? { s: 'home', view: 'today' } : { s: 'who' });
     }
-  }, [kids.length, childId]);
+  }, [kids, childId]);
 
   if (!kids.length)
     return (

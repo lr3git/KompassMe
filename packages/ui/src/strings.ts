@@ -49,7 +49,8 @@ export const de = {
   articleMissing: (a: string) => `Schreib den Artikel dazu: „${a}“.`,
   stepByStep: "So geht's Schritt für Schritt:",
   practisedToday: (n: number) => `Du hast heute ${n} ${n === 1 ? 'Frage' : 'Fragen'} geübt`,
-  trickyTomorrow: (n: number) => ` – ${n} knifflige kommen morgen wieder.`,
+  trickyTomorrow: (n: number) =>
+    ` – ${n} ${n === 1 ? 'knifflige Frage üben wir' : 'knifflige Fragen üben wir'} bald noch einmal.`,
   restDay: 'Ein Ruhetag pro Woche ist erlaubt – dein Feuer geht nicht aus.',
   gotStronger: 'Stärker geworden',
   mapGrows: 'Deine Karte wächst',

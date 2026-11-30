@@ -30,9 +30,11 @@ export function registerOffline() {
       });
     })
     .catch(() => undefined);
+  // Reload only when a new version takes over, not when the first version starts.
+  const hadController = !!navigator.serviceWorker.controller;
   let reloaded = false;
   navigator.serviceWorker.addEventListener('controllerchange', () => {
-    if (reloaded) return;
+    if (reloaded || !hadController) return;
     reloaded = true;
     location.reload();
   });
