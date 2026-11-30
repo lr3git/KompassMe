@@ -19,6 +19,7 @@
     "packages/*/test",
     "packages/pictures/*.ts",
     "apps/*/src",
+    "apps/*/test",
     "cli/src",
     "cli/test"
   ]

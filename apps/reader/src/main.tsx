@@ -1,30 +1,46 @@
+/** Starts the app: opens the local database (or memory when the browser forbids storage). */
 import { render } from 'preact';
+import { App } from './app.tsx';
+import { today } from './context.ts';
+import { openDb, type Db } from './db.ts';
+import { registerOffline } from './offline.tsx';
+import { createStore } from './store.ts';
 
-function ComingSoon() {
-  return (
-    <main
-      style={{
-        minHeight: '100%',
-        display: 'flex',
-        flexDirection: 'column',
-        alignItems: 'center',
-        justifyContent: 'center',
-        gap: '16px',
-        padding: '32px',
-        boxSizing: 'border-box',
-        textAlign: 'center',
-      }}
-    >
-      <img src="./favicon.svg" width={120} height={120} alt="" />
-      <h1 style={{ margin: 0, fontSize: '40px' }}>KompassMe</h1>
-      <p data-testid="status" style={{ margin: 0, fontSize: '22px', color: '#5b6672' }}>
-        Kommt bald · coming soon
-      </p>
-      <p style={{ margin: 0, fontSize: '17px', color: '#5b6672', maxWidth: '520px' }}>
-        Eine kostenlose Lern-App für Kinder. Alles bleibt auf dem Gerät.
-      </p>
-    </main>
-  );
+/** Keeps data in memory only; used when IndexedDB is not available. */
+function memoryDb(): Db {
+  return {
+    load: async () => null,
+    put: async () => undefined,
+    del: async () => undefined,
+    replace: async () => undefined,
+    close: () => undefined,
+  };
 }
 
-render(<ComingSoon />, document.getElementById('app')!);
+async function start() {
+  const root = document.getElementById('app')!;
+  let db: Db,
+    memoryOnly = false;
+  try {
+    db = await openDb();
+  } catch {
+    db = memoryDb();
+    memoryOnly = true;
+  }
+  try {
+    const store = await createStore(db, today());
+    render(<App store={store} memoryOnly={memoryOnly} />, root);
+  } catch (e) {
+    root.innerHTML = '';
+    const p = document.createElement('p');
+    p.className = 'screen notice notice--try';
+    p.textContent =
+      'KompassMe konnte die gespeicherten Daten nicht öffnen: ' +
+      ((e as Error).message || String(e)) +
+      ' Bitte lade die Seite neu.';
+    root.appendChild(p);
+  }
+  registerOffline();
+}
+
+start();
