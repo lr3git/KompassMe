@@ -55,10 +55,12 @@ export const de = {
   gotStronger: 'Stärker geworden',
   mapGrows: 'Deine Karte wächst',
   mapHint: 'Schau nach, welche Inseln du schon entdeckt hast.',
-  mapExplain: 'Grün wird eine Insel, wenn du ihre Karten sicher kannst. Die Fahne zeigt: ganz entdeckt!',
+  mapExplain:
+    'Grün wird eine Insel, wenn du ihre Karten sicher kannst. Die Fahne zeigt: ganz entdeckt!',
   practiceIntro: 'Such dir aus, was du üben willst.',
   back: 'Zurück',
-  saveProblem: 'Speichern klappt gerade nicht. Deine Antworten sind nicht verloren – sag einem Erwachsenen Bescheid.',
+  saveProblem:
+    'Speichern klappt gerade nicht. Deine Antworten sind nicht verloren – sag einem Erwachsenen Bescheid.',
   setupTitle: 'Willkommen bei KompassMe',
   setupName: 'Wie heißt du?',
   setupBand: 'Wie alt bist du?',
