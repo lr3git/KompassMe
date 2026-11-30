@@ -2,6 +2,22 @@
  * Compiler: turns the Quelle format (what an AI chat or a person writes) into a Pack (what the app runs).
  * No file access here: pictures given as files are resolved by a function the caller passes in.
  */
+import {
+  ARTICLES,
+  IRREGULAR,
+  KIND_NAMES,
+  NOUN_ARTICLES,
+  PERSONS,
+  TENSES,
+  WORD_KINDS,
+  grammarSummary,
+  inferKind,
+  isCap,
+  normaliseForms,
+  type Person,
+  type Tense,
+  type WordInfo,
+} from './grammar.ts';
 import { BANDS, bandForAge, LEGACY_BANDS } from './bands.ts';
 import { SKILL_KINDS } from './maths.ts';
 import type { BandId, Json, Pack, Picture, SourceRef, Unit } from './types.ts';
@@ -30,6 +46,8 @@ export interface CompileResult {
   errors: Issue[];
   warnings: Issue[];
   coverage: CoverageRow[];
+  /** one line for the parent: what the Lernwörter practise beyond spelling */
+  grammar: string | null;
 }
 
 /** Reads a picture given as a file. Returns the picture without its id, or an error message. */
@@ -71,7 +89,7 @@ export function compile(
     warnings.push({ level: 'warning', where, message });
   if (!src || typeof src !== 'object' || Array.isArray(src)) {
     err('Datei', 'Das ist kein Lernpaket: Es muss ein JSON-Objekt sein, das mit { beginnt.');
-    return { pack: emptyPack(), errors, warnings, coverage: [] };
+    return { pack: emptyPack(), errors, warnings, coverage: [], grammar: null };
   }
   if (src.schema && !['0.2', '1.0'].includes(String(src.schema)))
     err(
@@ -312,6 +330,13 @@ export function compile(
         emoji: raw.emoji || null,
       };
       checkShape(u, data, where, src, g, err);
+      if (type === 'word' && typeof data.word === 'string')
+        checkWord(u, data, where, err, warn, (r) => {
+          const x = parseRef(r, null);
+          return x && srcIds.has(x.sourceId) && (!x.part || parts[x.sourceId + '/' + x.part])
+            ? null
+            : `Die Quelle "${r}" gibt es nicht. Nimm eine id wie "s1/p2" aus "sources".`;
+        });
       units.push(u);
     });
   });
@@ -480,7 +505,10 @@ export function compile(
     );
   if (!units.length && !errors.length)
     err('Ganzes Paket', 'Das Lernpaket enthält keine Einheiten.');
-  return { pack, errors, warnings, coverage };
+  const grammar = grammarSummary(
+    units.filter((u) => u.type === 'word').map((u) => u.data as WordInfo),
+  );
+  return { pack, errors, warnings, coverage, grammar };
 }
 
 /** Checks the fields each kind of unit needs. */
@@ -572,6 +600,100 @@ function checkShape(
       err(where, '"to" muss 10, 100 oder 1000 sein.');
     if (data.skill === 'round' && (data.to ?? 10) >= (data.max ?? 1000))
       err(where, '"max" muss größer sein als die Stelle, auf die gerundet wird ("to").');
+  }
+}
+
+/** Lernwörter: word kind, article, plural, verb forms and comparison, all taken from the material. */
+function checkWord(
+  u: Unit,
+  data: Json,
+  where: string,
+  err: (w: string, m: string) => void,
+  warn: (w: string, m: string) => void,
+  refError: (r: string) => string | null,
+) {
+  const w: string = data.word;
+  if (data.kind != null && !WORD_KINDS.includes(data.kind))
+    err(where, `"kind" muss eins davon sein: ${WORD_KINDS.join(', ')}.`);
+  const kind = inferKind(data);
+  if (kind) data.kind = kind;
+  if (data.article != null) {
+    if (!ARTICLES.includes(data.article))
+      err(where, '"article" muss "der", "die" oder "das" sein (klein geschrieben).');
+    else if (kind !== 'noun') err(where, `Nur Nomen haben einen Artikel („${w}“ ist kein Nomen).`);
+    else if (NOUN_ARTICLES[w] && NOUN_ARTICLES[w] !== data.article)
+      warn(
+        where,
+        `Es heißt normalerweise „${NOUN_ARTICLES[w]} ${w}“, nicht „${data.article} ${w}“. Bitte im Material nachsehen.`,
+      );
+  } else if (kind === 'noun')
+    warn(
+      where,
+      `Bei „${w}“ fehlt der Artikel. Steht er im Material, trag ihn als "article" ein; sonst wird er nicht geübt.`,
+    );
+  if ((kind === 'noun' || kind === 'name') && !isCap(w))
+    warn(where, `„${w}“ ist ein ${KIND_NAMES[kind]} und wird großgeschrieben.`);
+  if ((kind === 'verb' || kind === 'adjective') && isCap(w))
+    warn(where, `„${w}“ ist ein ${KIND_NAMES[kind]} und wird kleingeschrieben.`);
+  if (data.plural != null) {
+    if (kind !== 'noun') err(where, 'Eine Mehrzahl ("plural") gibt es hier nur bei Nomen.');
+    else if (typeof data.plural !== 'string' || !data.plural.trim())
+      err(where, '"plural" muss die Mehrzahl als Text sein, z. B. "die Fahrräder".');
+    else data.plural = data.plural.trim().replace(/^die\s+/i, '');
+  }
+  if (data.comparison != null) {
+    if (kind !== 'adjective')
+      err(where, 'Eine Steigerung ("comparison") gibt es nur bei Adjektiven.');
+    else if (
+      !Array.isArray(data.comparison) ||
+      data.comparison.length !== 2 ||
+      !String(data.comparison[1]).startsWith('am ')
+    )
+      err(where, '"comparison" muss zwei Formen haben, z. B. ["größer", "am größten"].');
+  }
+  if (data.forms != null) {
+    if (kind !== 'verb') err(where, 'Formen ("forms") gibt es nur bei Verben.');
+    else if (typeof data.forms !== 'object' || Array.isArray(data.forms))
+      err(
+        where,
+        '"forms" muss ein Objekt sein, z. B. {"past": "ging", "perfect": "ist gegangen"}.',
+      );
+    else {
+      for (const k of Object.keys(data.forms))
+        if (!TENSES.includes(k as Tense))
+          err(where, `"forms" kennt nur ${TENSES.join(', ')}, nicht "${k}".`);
+      for (const t of TENSES) {
+        const v = data.forms[t];
+        if (v && typeof v === 'object' && !Array.isArray(v))
+          for (const p of Object.keys(v))
+            if (!PERSONS.includes(p as Person))
+              err(where, `Personen in "forms" sind ${PERSONS.join(', ')}, nicht "${p}".`);
+      }
+      const ref = data.formsSource || (u.source ? null : 'fehlt');
+      if (ref === 'fehlt')
+        err(
+          where,
+          'Die Formen brauchen eine Quelle: "source" oder "formsSource" mit dem Teil des Materials.',
+        );
+      else if (ref) {
+        const e = refError(ref);
+        if (e) err(where, e);
+      }
+      const forms = normaliseForms(w, data.forms);
+      const known = IRREGULAR[w];
+      if (known) {
+        const [pres, past, perf] = known;
+        const er = (t: Tense) => forms[t]?.er || [];
+        if (er('present').length && !er('present').includes(pres))
+          err(where, `Gegenwart von „${w}“: „er ${pres}“, nicht „er ${er('present')[0]}“.`);
+        if (er('past').length && !er('past').includes(past))
+          err(where, `Mitvergangenheit von „${w}“: „er ${past}“, nicht „er ${er('past')[0]}“.`);
+        if (er('perfect').length && !er('perfect').some((f) => perf.includes(f)))
+          err(where, `Vergangenheit von „${w}“: „er ${perf[0]}“, nicht „er ${er('perfect')[0]}“.`);
+      }
+      if (!Object.keys(forms).length) err(where, '"forms" enthält keine Form.');
+      data.forms = forms;
+    }
   }
 }
 

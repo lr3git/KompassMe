@@ -77,7 +77,7 @@ export function build(dir: string, opts: { out?: string; today?: string } = {}):
       messages: [`quelle.json ist kein gültiges JSON: ${(e as Error).message}`],
     };
   }
-  const { pack, errors, warnings, coverage } = compile(migrateQuelle(src), {
+  const { pack, errors, warnings, coverage, grammar } = compile(migrateQuelle(src), {
     resolveFile: fsResolver(dir),
     today,
   });
@@ -111,7 +111,7 @@ export function build(dir: string, opts: { out?: string; today?: string } = {}):
       message:
         'Die Zweitlesung fehlt noch. Gib zweitlesung.md und das Material an eine unabhängige Leserin oder einen Leser (zum Beispiel einen neuen Claude-Chat).',
     });
-  const ctx = { today, coverage, second, warnings, overlap };
+  const ctx = { today, coverage, second, warnings, overlap, grammar };
   const write = (name: string, text: string) => {
     writeFileSync(join(out, name), text);
     written.push(name);

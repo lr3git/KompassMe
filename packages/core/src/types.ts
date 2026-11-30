@@ -115,6 +115,12 @@ export interface Question {
   solution?: string[];
   /** word shown with gaps (missing letters) */
   masked?: string;
+  /** big text shown above the answer, e.g. "___ Fahrrad" or "er/sie/es ___" */
+  display?: string;
+  /** Lernwörter: the rule to show after a capital-letter mistake */
+  rule?: string | null;
+  /** Lernwörter: which part is practised (spelling, article, case, plural, form, aux, comparison) */
+  skill?: string;
   imgOpts?: boolean;
   two?: boolean;
   gap?: boolean;

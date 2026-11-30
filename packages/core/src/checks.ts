@@ -64,12 +64,15 @@ export function checkQuestions(pack: Pack, rounds = 40): QuestionCheck {
           // Answer leak: the prompt (or a hint) must not show the answer.
           // A table row whose two sides are the same word (Salzburg → Salzburg) is not a leak.
           const a = norm(q.correct);
-          const sameSides = u.type === 'pair' && norm(String(u.data.a)) === norm(String(u.data.b));
+          // Likewise a plural that equals the singular (das Zimmer – die Zimmer).
+          const sameSides =
+            (u.type === 'pair' && norm(String(u.data.a)) === norm(String(u.data.b))) ||
+            (q.skill === 'plural' && u.data.plural === u.data.word);
           if (
             a.length >= 4 &&
             !q.masked &&
             !sameSides &&
-            (' ' + norm(q.prompt) + ' ').includes(' ' + a + ' ')
+            (' ' + norm(q.prompt + ' ' + (q.display || '')) + ' ').includes(' ' + a + ' ')
           )
             problems.add(`${tag}: die Frage verrät die Antwort „${q.correct}“`);
         }

@@ -14,3 +14,4 @@ export * from './migrate.ts';
 export * from './reader.ts';
 export * from './repair.ts';
 export * from './checks.ts';
+export * from './grammar.ts';

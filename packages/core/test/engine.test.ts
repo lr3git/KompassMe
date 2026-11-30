@@ -18,19 +18,28 @@ test('Lernwörter: three levels, strict checking, no first-letter hint', () => {
     rnd = rng(5);
   const u = pack.units.find((x) => x.data.word === 'Fahrrad')!;
   assert.equal(maxLevel(u, idx), 3);
-  const q1 = genQuestion(u, 1, idx, rnd);
+  const spell = (level: number) => {
+    for (;;) {
+      const q = genQuestion(u, level, idx, rnd);
+      if (q.skill === 'spell') return q;
+    }
+  };
+  const q1 = spell(1);
   assert.equal(q1.format, 'mc');
   assert.equal(q1.options!.filter((o) => o.v === 'Fahrrad').length, 1);
-  const q2 = genQuestion(u, 2, idx, rnd);
+  const q2 = spell(2);
   assert.equal(q2.strict, true);
-  assert.match(q2.masked!, /_/);
-  const q3 = genQuestion(u, 3, idx, rnd);
-  assert.equal(q3.speak, 'Fahrrad. Ich fahre mit dem Fahrrad zur Schule. Fahrrad.');
+  assert.match(q2.masked!, /^das .*_/);
+  const q3 = spell(3);
+  assert.equal(q3.correct, 'das Fahrrad');
+  assert.equal(q3.speak, 'das Fahrrad. Ich fahre mit dem Fahrrad zur Schule. das Fahrrad.');
   assert.equal(q3.hint, null);
-  assert.equal(check(q3, 'Fahrrad', true).ok, true);
-  assert.equal(check(q3, 'Fahrad', true).ok, false);
-  assert.equal(check(q3, 'fahrrad', true).ok, false);
-  assert.ok(letterDiff('Fahrad', q3.correct).some((m) => m.mark === 'missing'));
+  assert.equal(q3.rule, 'Nomen schreibt man groß.');
+  assert.equal(check(q3, 'das Fahrrad', true).ok, true);
+  assert.equal(check(q3, 'Das Fahrrad', true).ok, true);
+  assert.equal(check(q3, 'das Fahrad', true).ok, false);
+  assert.equal(check(q3, 'das fahrrad', true).ok, false);
+  assert.ok(letterDiff('Fahrad', 'Fahrrad').some((m) => m.mark === 'missing'));
 });
 
 test('maths: level 1 is a choice, higher levels are typed, results are right', () => {

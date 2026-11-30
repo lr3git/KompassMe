@@ -3,7 +3,7 @@
  "pack": {
   "id": "lernwoerter-beispiel",
   "title": "Lernwörter Woche 12",
-  "subtitle": "Beispiel: Wörter mit doppeltem Mitlaut, ie und ß",
+  "subtitle": "Beispiel: Wörter mit doppeltem Mitlaut, ie und ß – mit Artikel, Mehrzahl und Verbformen",
   "language": "de",
   "locale": "de-AT",
   "created": "2026-11-29",
@@ -37,7 +37,17 @@
     {
      "id": "p1",
      "where": "Seite 1",
-     "what": "Zwölf Lernwörter mit Beispielsätzen"
+     "what": "Zwölf Lernwörter mit Artikel, Mehrzahl und Beispielsätzen"
+    },
+    {
+     "id": "p2",
+     "where": "Seite 2",
+     "what": "Verbtabelle: Mitvergangenheit, Vergangenheit und Zukunft (er/sie/es)"
+    },
+    {
+     "id": "p3",
+     "where": "Seite 2",
+     "what": "Steigerung: groß und schnell"
     }
    ]
   }
@@ -60,6 +70,9 @@
    "more": null,
    "data": {
     "word": "Fahrrad",
+    "kind": "noun",
+    "article": "das",
+    "plural": "Fahrräder",
     "sentence": "Ich fahre mit dem Fahrrad zur Schule."
    },
    "importance": "key",
@@ -81,6 +94,9 @@
    "more": null,
    "data": {
     "word": "Sonne",
+    "kind": "noun",
+    "article": "die",
+    "plural": "Sonnen",
     "sentence": "Die Sonne scheint warm."
    },
    "importance": "key",
@@ -102,6 +118,8 @@
    "more": null,
    "data": {
     "word": "Wasser",
+    "kind": "noun",
+    "article": "das",
     "sentence": "Im Glas ist frisches Wasser."
    },
    "importance": "key",
@@ -123,6 +141,9 @@
    "more": null,
    "data": {
     "word": "Biene",
+    "kind": "noun",
+    "article": "die",
+    "plural": "Bienen",
     "sentence": "Die Biene sammelt Nektar."
    },
    "importance": "key",
@@ -144,6 +165,25 @@
    "more": null,
    "data": {
     "word": "spielen",
+    "kind": "verb",
+    "forms": {
+     "past": {
+      "er": [
+       "spielte"
+      ]
+     },
+     "perfect": {
+      "er": [
+       "hat gespielt"
+      ]
+     },
+     "future": {
+      "er": [
+       "wird spielen"
+      ]
+     }
+    },
+    "formsSource": "s1/p2",
     "sentence": "Wir spielen im Garten."
    },
    "importance": "key",
@@ -158,6 +198,45 @@
    "emoji": null
   },
   {
+   "id": "u-wort-laufen",
+   "topic": "w",
+   "type": "word",
+   "statement": null,
+   "more": null,
+   "data": {
+    "word": "laufen",
+    "kind": "verb",
+    "forms": {
+     "past": {
+      "er": [
+       "lief"
+      ]
+     },
+     "perfect": {
+      "er": [
+       "ist gelaufen"
+      ]
+     },
+     "future": {
+      "er": [
+       "wird laufen"
+      ]
+     }
+    },
+    "sentence": "Der Hund kann schnell laufen."
+   },
+   "importance": "key",
+   "scope": "core",
+   "origin": "extracted",
+   "source": {
+    "sourceId": "s1",
+    "part": "p2",
+    "where": "Seite 2"
+   },
+   "imageId": null,
+   "emoji": null
+  },
+  {
    "id": "u-wort-strasse",
    "topic": "w",
    "type": "word",
@@ -165,6 +244,9 @@
    "more": null,
    "data": {
     "word": "Straße",
+    "kind": "noun",
+    "article": "die",
+    "plural": "Straßen",
     "sentence": "Die Straße ist nass."
    },
    "importance": "key",
@@ -186,6 +268,11 @@
    "more": null,
    "data": {
     "word": "groß",
+    "kind": "adjective",
+    "comparison": [
+     "größer",
+     "am größten"
+    ],
     "sentence": "Der Baum ist sehr groß."
    },
    "importance": "key",
@@ -193,8 +280,8 @@
    "origin": "extracted",
    "source": {
     "sourceId": "s1",
-    "part": "p1",
-    "where": "Seite 1"
+    "part": "p3",
+    "where": "Seite 2"
    },
    "imageId": null,
    "emoji": null
@@ -207,6 +294,9 @@
    "more": null,
    "data": {
     "word": "Fuß",
+    "kind": "noun",
+    "article": "der",
+    "plural": "Füße",
     "sentence": "Mein Fuß tut weh."
    },
    "importance": "key",
@@ -228,6 +318,8 @@
    "more": null,
    "data": {
     "word": "Himmel",
+    "kind": "noun",
+    "article": "der",
     "sentence": "Der Himmel ist blau."
    },
    "importance": "key",
@@ -249,6 +341,9 @@
    "more": null,
    "data": {
     "word": "Tier",
+    "kind": "noun",
+    "article": "das",
+    "plural": "Tiere",
     "sentence": "Der Hund ist ein Tier."
    },
    "importance": "key",
@@ -270,6 +365,11 @@
    "more": null,
    "data": {
     "word": "schnell",
+    "kind": "adjective",
+    "comparison": [
+     "schneller",
+     "am schnellsten"
+    ],
     "sentence": "Das Auto fährt schnell."
    },
    "importance": "key",
@@ -277,8 +377,8 @@
    "origin": "extracted",
    "source": {
     "sourceId": "s1",
-    "part": "p1",
-    "where": "Seite 1"
+    "part": "p3",
+    "where": "Seite 2"
    },
    "imageId": null,
    "emoji": null
@@ -291,6 +391,9 @@
    "more": null,
    "data": {
     "word": "Zimmer",
+    "kind": "noun",
+    "article": "das",
+    "plural": "Zimmer",
     "sentence": "Mein Zimmer ist aufgeräumt."
    },
    "importance": "key",

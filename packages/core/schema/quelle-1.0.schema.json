@@ -567,6 +567,57 @@
           "type": "string",
           "description": "Lernwort: example sentence read aloud."
         },
+        "kind": {
+          "enum": ["noun", "name", "verb", "adjective", "other"],
+          "description": "Lernwort: word kind (Nomen, Name, Verb, Adjektiv, anderes). Take it from the material; nouns and names start with a capital letter."
+        },
+        "article": {
+          "enum": ["der", "die", "das"],
+          "description": "Lernwort, nouns only: the article as the material shows it. Leave it out if the material has none."
+        },
+        "plural": {
+          "type": "string",
+          "description": "Lernwort, nouns only: the plural as the material shows it, e.g. \"die Fahrräder\". Leave it out if the material has none."
+        },
+        "pluralAccept": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Lernwort: other correct plurals."
+        },
+        "forms": {
+          "type": "object",
+          "description": "Lernwort, verbs only: the forms the material practises, nothing more. Keys: present (Gegenwart), past (Mitvergangenheit), perfect (Vergangenheit, with ist/hat), future (Zukunft; true builds it). A value is the er/sie/es form as text, or an object per person (ich, du, er, wir, ihr, sie) when the material practises more persons.",
+          "properties": {
+            "present": {
+              "$ref": "#/$defs/verbForm"
+            },
+            "past": {
+              "$ref": "#/$defs/verbForm"
+            },
+            "perfect": {
+              "$ref": "#/$defs/verbForm"
+            },
+            "future": {
+              "$ref": "#/$defs/verbForm"
+            }
+          },
+          "additionalProperties": false
+        },
+        "formsSource": {
+          "type": "string",
+          "description": "Lernwort: the part of the material with the verb table or comparison, e.g. \"s1/p2\", when it differs from \"source\"."
+        },
+        "comparison": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 2,
+          "maxItems": 2,
+          "description": "Lernwort, adjectives only: comparison as the material shows it, e.g. [\"größer\", \"am größten\"]."
+        },
         "skill": {
           "enum": ["add", "sub", "mul", "div", "round", "place"],
           "description": "maths: kind of task."
@@ -599,6 +650,45 @@
           "description": "maths: round to 10, 100 or 1000."
         }
       }
+    },
+    "verbForm": {
+      "description": "er/sie/es form as text, a list of accepted forms, true (Zukunft only), or an object per person.",
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        {
+          "type": "object",
+          "propertyNames": {
+            "enum": ["ich", "du", "er", "wir", "ihr", "sie"]
+          },
+          "additionalProperties": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            ]
+          }
+        }
+      ]
     }
   }
 }

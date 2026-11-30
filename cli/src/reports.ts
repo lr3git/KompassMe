@@ -17,6 +17,8 @@ export interface ReportContext {
   second: SecondReading;
   warnings: Issue[];
   overlap: { unit: string; words: string }[];
+  /** what the Lernwörter practise beyond spelling, read from the material */
+  grammar?: string | null;
 }
 
 /** Days of new cards needed for the school units, plus two days of review only. */
@@ -126,6 +128,10 @@ export function shortReview(pack: Pack, ctx: ReportContext): string {
       `**${n} ${n === 1 ? 'Einheit ist' : 'Einheiten sind'} seit der Zweitlesung neu oder geändert** und ungeprüft.`,
     );
   }
+  if (ctx.grammar)
+    decide.unshift(
+      `${ctx.grammar} Passt das zum Material? Wenn nicht, sag, was fehlt oder zu viel ist.`,
+    );
   L.push('## 2. Bitte entscheide', '');
   if (decide.length) decide.forEach((x) => L.push('- ' + x));
   else L.push('- Nichts offen.');
