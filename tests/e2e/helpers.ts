@@ -61,6 +61,13 @@ export async function addPack(
 /** Answers every question of a round (right or wrong does not matter) until "Super gemacht". */
 export async function playRound(page: Page, max = 160) {
   for (let i = 0; i < max; i++) {
+    // every picture on the screen must really show (an SVG without its namespace would not)
+    const broken = await page.evaluate(() =>
+      [...document.images]
+        .filter((im) => im.complete && im.naturalWidth === 0)
+        .map((im) => im.alt || im.src.slice(0, 40)),
+    );
+    expect(broken, 'pictures that do not show').toEqual([]);
     if (await page.getByRole('heading', { name: /Super gemacht/ }).isVisible()) return i;
     const next = page.locator('.k-feedback').getByRole('button', { name: 'Weiter' });
     if (await next.isVisible()) {

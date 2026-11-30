@@ -178,3 +178,14 @@ test('gate: the sum always has two digits and a carry', () => {
     assert.ok(a >= 12 && b >= 12 && (a % 10) + (b % 10) >= 10);
   }
 });
+
+test('pictures: pack SVGs without a namespace still show as images', async () => {
+  const { svgSrc } = await import('../src/svg.ts');
+  const src = decodeURIComponent(svgSrc('<svg viewBox="0 0 1 1"><rect/></svg>'));
+  assert.match(
+    src,
+    /^data:image\/svg\+xml;charset=utf-8,<svg xmlns="http:\/\/www.w3.org\/2000\/svg" viewBox/,
+  );
+  const kept = decodeURIComponent(svgSrc('<svg xmlns="http://www.w3.org/2000/svg"></svg>'));
+  assert.equal(kept.match(/xmlns/g)!.length, 1);
+});

@@ -1,5 +1,6 @@
 import type { Pack } from '../../../packages/core/src/index.ts';
 import { avatarName, avatarSvg } from './avatars.ts';
+import { svgSrc } from './svg.ts';
 import CATALOG from '../../../packages/pictures/svgs.generated.ts';
 
 /**
@@ -21,9 +22,9 @@ export function Picture({
     img.kind === 'data'
       ? img.data
       : img.kind === 'svg' && img.svg
-        ? 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(img.svg)
+        ? svgSrc(img.svg)
         : img.kind === 'catalog' && img.ref && CATALOG[img.ref]
-          ? 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(CATALOG[img.ref])
+          ? svgSrc(CATALOG[img.ref])
           : null;
   if (!src) return null;
   return <img class="pic" src={src} alt={img.alt} style={{ width: size, height: 'auto' }} />;
