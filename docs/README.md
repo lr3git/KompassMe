@@ -24,8 +24,8 @@ project owner). This folder keeps milestone summaries and decisions that matter 
 | --- | --- |
 | M0 · Setup | done |
 | M1 · Core v1 | done, waiting for the gate |
-| M2 · Design prototype | – |
-| M3 · App MVP | – |
+| M2 · Design prototype | done |
+| M3 · App MVP | 3.1–3.15 done; waiting for Y8 and 3.16 |
 | M4 · Prompt kit | – |
 | M5 · Lern-Studio | – |
 | M6 · Extras | – |
