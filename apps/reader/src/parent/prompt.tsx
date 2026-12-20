@@ -6,6 +6,7 @@ import {
   assistantInstructions,
   assistantSetup,
   makePrompt,
+  parentGuide,
   type BandId,
   type PackKind,
   type PromptOptions,
@@ -83,6 +84,12 @@ export function PromptBuilder({ onPaste, onBack }: { onPaste: () => void; onBack
         </button>
         <h2 class="h2">Anleitung für den KI-Chat</h2>
       </div>
+      <details class="k-card">
+        <summary>
+          <strong>Kurzanleitung lesen</strong> (Fotos, Namen abdecken, die drei Runden)
+        </summary>
+        <div class="guide">{renderGuide(parentGuide())}</div>
+      </details>
       <p class="muted">
         Damit machst du aus Arbeitsblättern oder Buchseiten ein Lernpaket – mit dem KI-Chat, den du
         schon nutzt (ChatGPT, Gemini, Claude, Copilot …). Ein paar Angaben, dann kopierst du die
@@ -256,4 +263,41 @@ export function PromptBuilder({ onPaste, onBack }: { onPaste: () => void; onBack
       </div>
     </section>
   );
+}
+
+/** Shows the guide's simple markdown (headings, lists, bold) without a library. */
+function renderGuide(md: string) {
+  const inline = (t: string) =>
+    t
+      .split(/(\*\*[^*]+\*\*)/g)
+      .map((x, i) => (x.startsWith('**') ? <strong key={i}>{x.slice(2, -2)}</strong> : x));
+  const out: preact.JSX.Element[] = [];
+  let list: string[] = [];
+  let ordered = false;
+  const flush = () => {
+    if (!list.length) return;
+    const items = list.map((l, i) => <li key={i}>{inline(l)}</li>);
+    out.push(ordered ? <ol key={out.length}>{items}</ol> : <ul key={out.length}>{items}</ul>);
+    list = [];
+  };
+  for (const line of md.split('\n')) {
+    if (/^# /.test(line)) continue;
+    if (/^## /.test(line)) {
+      flush();
+      out.push(<h3 key={out.length}>{line.slice(3)}</h3>);
+    } else if (/^- /.test(line)) {
+      if (ordered) flush();
+      ordered = false;
+      list.push(line.slice(2));
+    } else if (/^\d+\. /.test(line)) {
+      if (!ordered) flush();
+      ordered = true;
+      list.push(line.replace(/^\d+\. /, ''));
+    } else if (line.trim()) {
+      flush();
+      out.push(<p key={out.length}>{inline(line)}</p>);
+    } else flush();
+  }
+  flush();
+  return out;
 }

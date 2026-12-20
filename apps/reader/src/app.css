@@ -1050,3 +1050,12 @@ summary.libhead {
 .howto {
   border: 2px dashed var(--accent);
 }
+.guide h3 {
+  font-size: 1em;
+  margin: 14px 0 4px;
+}
+.guide p,
+.guide ul,
+.guide ol {
+  margin: 4px 0;
+}

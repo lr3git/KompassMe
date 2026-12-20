@@ -4,6 +4,7 @@ import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import {
   assistantInstructions,
   assistantSetup,
+  parentGuide,
   checkPrompt,
   makePrompt,
   PROMPT_VERSION,
@@ -25,6 +26,7 @@ const files = {
   'prompts/prompt-check.de.md': checkPrompt(),
   'prompts/assistant-instructions.de.md': assistantInstructions(),
   'prompts/assistant-setup.de.md': assistantSetup(),
+  'prompts/anleitung-eltern.de.md': parentGuide(),
 };
 const check = process.argv.includes('--check');
 let stale = [];

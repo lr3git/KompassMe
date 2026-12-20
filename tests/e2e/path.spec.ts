@@ -29,11 +29,15 @@ test('Meine Karte: path with topic stops, rocks after mistakes, "Steine wegräum
   // a short round: at most five questions, then back on the map
   const progress = await page.getByText(/Frage 1 von (\d)/).textContent();
   expect(Number(/von (\d)/.exec(progress!)![1])).toBeLessThanOrEqual(5);
-  for (let i = 0; i < 12; i++) {
+  for (let i = 0; i < 30; i++) {
     if (await page.getByRole('heading', { name: 'Meine Karte' }).isVisible()) break;
     const next = page.locator('.k-feedback').getByRole('button', { name: 'Weiter' });
     if (await next.isVisible()) await next.click();
-    else await page.locator('.qview .k-tile:not([disabled])').first().click();
+    else {
+      await page.locator('.qview .k-tile:not([disabled])').first().click();
+      const check = page.getByRole('button', { name: 'Prüfen', exact: true });
+      if ((await check.isVisible()) && (await check.isEnabled())) await check.click();
+    }
   }
   await expect(page.getByRole('heading', { name: 'Meine Karte' })).toBeVisible();
 });
