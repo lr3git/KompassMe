@@ -26,7 +26,7 @@ Meldet die App Fehler, tippe auf **Fix-Anfrage kopieren**, füge sie im selben C
 Bevor das Paket ins Regal kommt, zeigt die App alle Karten. Lies sie einmal durch: Was nicht zum Test gehört, blendest du mit dem Auge aus; einen Tippfehler besserst du mit dem Stift aus. KI-Chats machen manchmal Fehler – dieser Blick dauert zwei Minuten und lohnt sich.
 
 ## Welche Chats gut funktionieren
-Wird nach dem Test mit unseren Beispielblättern ergänzt.
+Getestet mit **Claude**: alle drei Beispielblätter (Sachunterricht, handgeschriebene Lernwörter, Rechnen) ergaben gleich beim ersten Versuch ein gültiges Lernpaket. ChatGPT, Gemini und Copilot sollten genauso funktionieren, sind aber noch nicht geprüft – meldet die App Fehler, hilft meistens eine Runde „Fix-Anfrage“.
 
 ## Gut zu wissen
 - Die Fotos gehen nur an den Chat, den du selbst benutzt. KompassMe schickt nichts ins Internet; das fertige Paket bleibt auf deinem Gerät.
