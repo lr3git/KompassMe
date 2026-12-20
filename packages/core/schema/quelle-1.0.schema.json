@@ -595,7 +595,8 @@
                 "enum": [1, 2]
               }
             }
-          }
+          },
+          "description": "order: questions about single places, e.g. {\"q\": \"Was kommt nach der Kaulquappe?\", \"i\": 2, \"level\": 1}; \"i\" is the place of the answer in \"items\", counted from 0."
         },
         "orderPrompt": {
           "type": "string"

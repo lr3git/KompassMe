@@ -2,7 +2,7 @@
   "name": "kompassme",
   "private": true,
   "version": "0.10.1",
-  "description": "KompassMe – a free, offline-first learning app for children. Content stays on the device.",
+  "description": "KompassMe \u2013 a free, offline-first learning app for children. Content stays on the device.",
   "license": "MIT",
   "type": "module",
   "engines": {
@@ -23,9 +23,11 @@
     "guard": "node scripts/content-guard.mjs",
     "serve": "node scripts/serve.mjs site 4173",
     "e2e": "playwright test",
-    "check": "npm run lint && npm run typecheck && npm test && npm run guard && npm run build",
+    "check": "npm run lint && npm run typecheck && npm test && npm run guard && npm run prompts:check && npm run build",
     "build:cli": "esbuild cli/src/main.ts --bundle --platform=node --format=esm --target=node22 --outfile=cli/dist/kompassme.mjs",
-    "golden:update": "UPDATE_GOLDEN=1 node --test \"packages/core/test/examples.test.ts\""
+    "golden:update": "UPDATE_GOLDEN=1 node --test \"packages/core/test/examples.test.ts\"",
+    "prompts": "node scripts/build-prompts.mjs",
+    "prompts:check": "node scripts/build-prompts.mjs --check"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
