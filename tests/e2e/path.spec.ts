@@ -37,3 +37,21 @@ test('Meine Karte: path with topic stops, rocks after mistakes, "Steine wegräum
   }
   await expect(page.getByRole('heading', { name: 'Meine Karte' })).toBeVisible();
 });
+
+test('a test date inside the pack is suggested when adding it', async ({ page }) => {
+  await page.goto(url());
+  await setup(page);
+  await openParent(page);
+  const pack = JSON.parse(golden('sonnensystem'));
+  pack.pack.examDate = '2026-12-12';
+  await page.getByRole('button', { name: 'Lernpakete' }).click();
+  await page.getByRole('button', { name: 'Lernpaket hinzufügen' }).click();
+  await page.getByLabel('Lernpaket-Datei auswählen').setInputFiles({
+    name: 'paket.lernpaket',
+    mimeType: 'application/json',
+    buffer: Buffer.from(JSON.stringify(pack)),
+  });
+  await expect(page.getByText(/2 Papieraufgaben zum Ausdrucken/)).toBeVisible();
+  await page.getByRole('button', { name: 'Karten passen' }).click();
+  await expect(page.getByLabel(/Wann ist der Test/)).toHaveValue('2026-12-12');
+});

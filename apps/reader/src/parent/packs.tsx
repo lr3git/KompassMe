@@ -263,6 +263,9 @@ function AddPack({ onClose }: { onClose: (title?: string) => void }) {
     const o = readInput(t, today());
     setOut(o);
     setPack(o.pack);
+    // a test date written in the pack is suggested; the parent can still change it
+    const d = o.pack?.pack.examDate;
+    setDate(d && d >= today() ? d : '');
     setHidden(new Set());
     setCopied(false);
     setStep(o.pack ? 2 : 1);
