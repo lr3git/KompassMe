@@ -1,0 +1,136 @@
+{
+  "schema": "1.0",
+  "learner": {
+    "band": "8-9",
+    "country": "AT"
+  },
+  "meta": {
+    "madeWith": "hand",
+    "checked": true,
+    "promptVersion": "1.0"
+  },
+  "id": "lernwoerter-woche-8",
+  "title": "Lernwörter Woche 8: Herbst im Wald",
+  "subject": "Deutsch",
+  "settings": {
+    "spelling": "strict"
+  },
+  "sources": [
+    {
+      "id": "s1",
+      "kind": "photo",
+      "name": "Lernwörterliste Woche 8 (Handschrift)",
+      "status": "readable",
+      "parts": [
+        {
+          "id": "p1",
+          "where": "oben",
+          "what": "10 Lernwörter mit Artikel"
+        },
+        {
+          "id": "p2",
+          "where": "Mitte",
+          "what": "Mehrzahl von Nuss, Pilz, Blatt"
+        },
+        {
+          "id": "p3",
+          "where": "unten",
+          "what": "Verben sammeln und kriechen in drei Formen"
+        },
+        {
+          "id": "p4",
+          "where": "ganz unten",
+          "what": "Steigerung von bunt"
+        }
+      ]
+    }
+  ],
+  "topics": [
+    {
+      "id": "woerter",
+      "name": "Herbst im Wald",
+      "units": [
+        {
+          "word": "Wald",
+          "kind": "noun",
+          "article": "der",
+          "source": "s1/p1"
+        },
+        {
+          "word": "Eiche",
+          "kind": "noun",
+          "article": "die",
+          "source": "s1/p1"
+        },
+        {
+          "word": "Nest",
+          "kind": "noun",
+          "article": "das",
+          "source": "s1/p1"
+        },
+        {
+          "word": "Nuss",
+          "kind": "noun",
+          "article": "die",
+          "source": "s1/p2",
+          "plural": "die Nüsse"
+        },
+        {
+          "word": "Pilz",
+          "kind": "noun",
+          "article": "der",
+          "source": "s1/p2",
+          "plural": "die Pilze"
+        },
+        {
+          "word": "Blatt",
+          "kind": "noun",
+          "article": "das",
+          "source": "s1/p2",
+          "plural": "die Blätter"
+        },
+        {
+          "word": "sammeln",
+          "kind": "verb",
+          "forms": {
+            "past": "sammelte",
+            "perfect": "hat gesammelt"
+          },
+          "formsSource": "s1/p3",
+          "source": "s1/p1"
+        },
+        {
+          "word": "kriechen",
+          "kind": "verb",
+          "forms": {
+            "past": "kroch",
+            "perfect": "ist gekrochen"
+          },
+          "formsSource": "s1/p3",
+          "source": "s1/p1"
+        },
+        {
+          "word": "bunt",
+          "kind": "adjective",
+          "comparison": ["bunter", "am buntesten"],
+          "source": "s1/p4"
+        },
+        {
+          "word": "feucht",
+          "kind": "adjective",
+          "source": "s1/p1"
+        }
+      ],
+      "paper": [
+        {
+          "kind": "sentence",
+          "task": "Schreib zu jedem Wort einen eigenen Satz.",
+          "answer": "Zum Beispiel: Im Wald steht eine alte Eiche. Wir sammeln Kastanien. Die Blätter sind bunt.",
+          "words": ["Eiche", "sammeln", "bunt"],
+          "source": "s1/p1",
+          "lines": 6
+        }
+      ]
+    }
+  ]
+}

@@ -362,9 +362,16 @@ export function compile(
     }
     s.parts.forEach((p: Json) => {
       const key = s.id + '/' + p.id,
-        n = units.filter(
-          (u) => u.source && u.source.sourceId === s.id && u.source.part === p.id,
-        ).length;
+        // a part counts as covered by cards, by a verb table (formsSource) or by Papieraufgaben
+        n =
+          units.filter(
+            (u) =>
+              (u.source && u.source.sourceId === s.id && u.source.part === p.id) ||
+              u.data?.formsSource === key,
+          ).length +
+          (src.topics || [])
+            .flatMap((t: Json) => (Array.isArray(t.paper) ? t.paper : []))
+            .filter((x: Json) => x && x.source === key).length;
       const state = n ? 'covered' : p.skip ? 'skipped' : leftOut.has(key) ? 'left out' : 'missing';
       coverage.push({
         key,

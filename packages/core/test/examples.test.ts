@@ -6,7 +6,7 @@ import { checkQuestions, claims, validatePack } from '../src/index.ts';
 import { compileExample, ROOT } from './helpers.ts';
 
 const EXAMPLES = readdirSync(join(ROOT, 'examples'), { withFileTypes: true })
-  .filter((d) => d.isDirectory())
+  .filter((d) => d.isDirectory() && d.name !== 'benchmark')
   .map((d) => d.name);
 const UPDATE = process.env.UPDATE_GOLDEN === '1';
 

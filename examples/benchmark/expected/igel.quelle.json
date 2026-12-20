@@ -1,0 +1,158 @@
+{
+  "schema": "1.0",
+  "learner": {
+    "band": "8-9",
+    "grade": "3. Klasse Volksschule",
+    "country": "AT"
+  },
+  "meta": {
+    "madeWith": "hand",
+    "checked": true,
+    "promptVersion": "1.0"
+  },
+  "id": "der-igel",
+  "title": "Der Igel",
+  "subject": "Sachunterricht",
+  "settings": {
+    "spelling": "lenient"
+  },
+  "sources": [
+    {
+      "id": "s1",
+      "kind": "photo",
+      "name": "Arbeitsblatt Der Igel",
+      "status": "readable",
+      "parts": [
+        {
+          "id": "p1",
+          "where": "Seite 1, Text",
+          "what": "Säugetier, Stacheln, nachtaktiv, Futter, Fettpolster, Winterschlaf"
+        },
+        {
+          "id": "p2",
+          "where": "Seite 1, Bild",
+          "what": "Igel mit Stacheln, Schnauze, Pfoten"
+        },
+        {
+          "id": "p3",
+          "where": "Seite 1, Aufgaben 1–5",
+          "what": "Futter ankreuzen, Lückensatz, richtig/falsch, beschriften, Fettpolster erklären"
+        }
+      ]
+    }
+  ],
+  "topics": [
+    {
+      "id": "igel",
+      "name": "Der Igel",
+      "units": [
+        {
+          "id": "saeugetier",
+          "gap": "Der Igel ist ein ___.",
+          "answer": "Säugetier",
+          "wrong": ["Vogel", "Reptil", "Insekt"],
+          "statement": "Der Igel ist ein Säugetier: Seine Jungen trinken Milch bei der Mutter.",
+          "source": "s1/p1"
+        },
+        {
+          "id": "stacheln",
+          "q": "Wie viele Stacheln hat ein erwachsener Igel ungefähr?",
+          "answer": "6000 bis 8000",
+          "wrong": ["60 bis 80", "600 bis 800", "60 000 bis 80 000"],
+          "statement": "Ein erwachsener Igel hat etwa 6000 bis 8000 Stacheln.",
+          "source": "s1/p1"
+        },
+        {
+          "id": "kugel",
+          "q": "Was macht der Igel bei Gefahr?",
+          "answer": "Er rollt sich zu einer Kugel zusammen",
+          "wrong": ["Er klettert auf einen Baum", "Er springt ins Wasser", "Er gräbt sich ein"],
+          "statement": "Bei Gefahr rollt sich der Igel zu einer Kugel zusammen.",
+          "source": "s1/p1"
+        },
+        {
+          "id": "nacht",
+          "q": "Wann sucht der Igel Futter?",
+          "answer": "In der Nacht",
+          "wrong": ["Am Vormittag", "Zu Mittag", "Am Nachmittag"],
+          "statement": "Der Igel ist nachtaktiv: Am Tag schläft er, in der Nacht sucht er Futter.",
+          "source": "s1/p1"
+        },
+        {
+          "id": "futter",
+          "name": "Futter des Igels",
+          "members": ["Käfer", "Regenwürmer", "Schnecken", "Raupen"],
+          "nonMembers": ["Nüsse", "Gras", "Körner", "Blätter"],
+          "memberPrompt": "Was frisst der Igel?",
+          "nonMemberPrompt": "Was frisst der Igel NICHT?",
+          "multiPrompt": "Was frisst der Igel? Tippe alle an.",
+          "statement": "Der Igel frisst Käfer, Regenwürmer, Schnecken und Raupen.",
+          "source": "s1/p1"
+        },
+        {
+          "id": "fett",
+          "q": "Was frisst sich der Igel im Herbst an?",
+          "answer": "Ein Fettpolster",
+          "wrong": ["Einen Vorrat aus Nüssen", "Ein dickes Fell", "Neue Stacheln"],
+          "statement": "Im Herbst frisst sich der Igel ein Fettpolster an.",
+          "source": "s1/p1"
+        },
+        {
+          "id": "winterschlaf",
+          "gap": "Von November bis März hält der Igel ___.",
+          "answer": "Winterschlaf",
+          "wrong": ["Winterruhe", "Winterstarre", "Mittagsschlaf"],
+          "statement": "Von November bis März hält der Igel Winterschlaf.",
+          "source": "s1/p1"
+        },
+        {
+          "id": "laub",
+          "q": "Wo hält der Igel Winterschlaf?",
+          "answer": "In einem Laubhaufen",
+          "wrong": ["Im Wasser", "In einem Vogelnest", "Hoch oben auf einem Baum"],
+          "statement": "Der Igel hält Winterschlaf in einem Laubhaufen.",
+          "source": "s1/p1"
+        },
+        {
+          "id": "herz",
+          "tf": [
+            {
+              "s": "Im Winterschlaf schlägt das Herz des Igels langsamer.",
+              "ok": true
+            },
+            {
+              "s": "Im Winterschlaf schlägt das Herz des Igels schneller.",
+              "ok": false
+            }
+          ],
+          "statement": "Im Winterschlaf schlägt das Herz des Igels viel langsamer.",
+          "source": "s1/p1"
+        },
+        {
+          "id": "koerper",
+          "q": "Wie heißen die spitzen Haare auf dem Rücken des Igels?",
+          "answer": "Stacheln",
+          "wrong": ["Federn", "Schuppen", "Borsten"],
+          "statement": "Auf dem Rücken hat der Igel Stacheln; vorne hat er eine Schnauze, unten vier Pfoten.",
+          "source": "s1/p2"
+        }
+      ],
+      "paper": [
+        {
+          "kind": "explain",
+          "task": "Warum frisst sich der Igel im Herbst ein Fettpolster an? Schreib einen Satz.",
+          "answer": "Im Winterschlaf frisst der Igel nichts, deshalb lebt er von seinem Fettpolster.",
+          "source": "s1/p3",
+          "lines": 3
+        },
+        {
+          "kind": "draw",
+          "task": "Zeichne einen Igel und beschrifte Stacheln, Schnauze und Pfoten.",
+          "answer": "Eine Zeichnung mit den drei Beschriftungen.",
+          "source": "s1/p2",
+          "lines": 1
+        }
+      ]
+    }
+  ]
+}

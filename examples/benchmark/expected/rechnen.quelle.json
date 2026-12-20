@@ -1,0 +1,88 @@
+{
+  "schema": "1.0",
+  "learner": {
+    "band": "8-9",
+    "grade": "2. Klasse Volksschule",
+    "country": "AT"
+  },
+  "meta": {
+    "madeWith": "hand",
+    "checked": true,
+    "promptVersion": "1.0"
+  },
+  "id": "rechnen-bis-100",
+  "title": "Rechnen bis 100",
+  "subject": "Mathematik",
+  "settings": {
+    "spelling": "lenient"
+  },
+  "sources": [
+    {
+      "id": "s1",
+      "kind": "photo",
+      "name": "Arbeitsblatt Rechnen bis 100",
+      "status": "readable",
+      "parts": [
+        {
+          "id": "p1",
+          "where": "Aufgabe 1",
+          "what": "Plus mit Zehnerübergang bis 100"
+        },
+        {
+          "id": "p2",
+          "where": "Aufgabe 2",
+          "what": "Minus mit Zehnerübergang bis 100"
+        },
+        {
+          "id": "p3",
+          "where": "Aufgabe 3",
+          "what": "Einmaleins 3er- und 4er-Reihe"
+        },
+        {
+          "id": "p4",
+          "where": "Aufgabe 4",
+          "what": "Rechengeschichte Apfelbäume"
+        }
+      ]
+    }
+  ],
+  "topics": [
+    {
+      "id": "rechnen",
+      "name": "Rechnen bis 100",
+      "units": [
+        {
+          "skill": "add",
+          "max": 100,
+          "carry": "yes",
+          "source": "s1/p1"
+        },
+        {
+          "skill": "sub",
+          "max": 100,
+          "carry": "yes",
+          "source": "s1/p2"
+        },
+        {
+          "skill": "mul",
+          "tables": [3, 4],
+          "source": "s1/p3"
+        },
+        {
+          "skill": "mul",
+          "tables": [4],
+          "source": "s1/p4"
+        }
+      ],
+      "paper": [
+        {
+          "kind": "calc",
+          "task": "Im Garten stehen 4 Apfelbäume. An jedem Baum hängen 6 Äpfel. Wie viele Äpfel sind es zusammen?",
+          "answer": "4 · 6 = 24. Es sind zusammen 24 Äpfel.",
+          "source": "s1/p4",
+          "lines": 4
+        }
+      ]
+    }
+  ]
+}

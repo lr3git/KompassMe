@@ -9,7 +9,7 @@ const ajv = new Ajv2020({ allErrors: true, strict: false });
 const quelle = ajv.compile(readJson('packages/core/schema/quelle-1.0.schema.json'));
 const pack = ajv.compile(readJson('packages/core/schema/pack-1.0.schema.json'));
 const examples = readdirSync(join(ROOT, 'examples'), { withFileTypes: true })
-  .filter((d) => d.isDirectory())
+  .filter((d) => d.isDirectory() && d.name !== 'benchmark')
   .map((d) => d.name);
 
 for (const name of examples) {
