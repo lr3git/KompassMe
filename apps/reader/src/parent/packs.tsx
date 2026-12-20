@@ -1,7 +1,9 @@
 /** "Lernpakete": the packs on this device, who learns them, test dates, cards; adding a pack. */
 import { useRef, useState } from 'preact/hooks';
 import {
+  checkPrompt,
   index,
+  readPack,
   repairPrompt,
   statement,
   validatePack,
@@ -14,6 +16,7 @@ import { progressKey, type ShelfEntry } from '../db.ts';
 import { Avatar } from '../picture.tsx';
 import { readInput, type ReadOutcome } from '../addpack.ts';
 import { PrintScreen } from './print.tsx';
+import { PromptBuilder, copyText } from './prompt.tsx';
 
 export function Packs({ onToast }: { onToast: (t: string) => void }) {
   const snap = useSnap();
@@ -357,6 +360,8 @@ function AddPack({ onClose }: { onClose: (title?: string) => void }) {
   );
   const [editing, setEditing] = useState<string | null>(null);
   const [drag, setDrag] = useState(false);
+  const [builder, setBuilder] = useState(false);
+  const [checkCopied, setCheckCopied] = useState(false);
   const fileRef = useRef<HTMLInputElement>(null);
 
   const run = (t: string) => {
@@ -413,7 +418,35 @@ function AddPack({ onClose }: { onClose: (title?: string) => void }) {
         <Stepper steps={ADD_STEPS} current={step} onPick={(i) => i < step && setStep(i)} />
       </div>
 
-      {step === 0 && (
+      {step === 0 && builder && (
+        <PromptBuilder
+          onBack={() => setBuilder(false)}
+          onPaste={() => {
+            setBuilder(false);
+            setTimeout(
+              () => document.querySelector<HTMLTextAreaElement>('.k-textarea')?.focus(),
+              50,
+            );
+          }}
+        />
+      )}
+
+      {step === 0 && !builder && (
+        <Card class="row between wrap gap12 center-y howto">
+          <span class="stack gap4">
+            <strong>Noch kein Lernpaket?</strong>
+            <span class="muted small">
+              So machst du eins aus Arbeitsblättern – mit ChatGPT, Gemini, Claude oder einem anderen
+              KI-Chat.
+            </span>
+          </span>
+          <Button icon="sparkle" onClick={() => setBuilder(true)}>
+            Anleitung für den KI-Chat
+          </Button>
+        </Card>
+      )}
+
+      {step === 0 && !builder && (
         <div class="grid2">
           <Card class="stack gap12">
             <h3 class="h2">Antwort aus dem KI-Chat einfügen</h3>
@@ -553,6 +586,39 @@ function AddPack({ onClose }: { onClose: (title?: string) => void }) {
                 korrigieren.
               </span>
             </div>
+          )}
+          {!out.file && (
+            <details class="stack gap8">
+              <summary class="small">Zweite Prüfung durch einen anderen Chat (empfohlen)</summary>
+              <p class="muted small">
+                Öffne einen neuen Chat, füge die Prüf-Anleitung ein und häng dieselben Fotos an. Der
+                Chat vergleicht jede Karte mit dem Material und gibt ein verbessertes Paket zurück –
+                das fügst du dann hier ein.
+              </p>
+              <div class="row gap8 wrap">
+                <Button
+                  variant="secondary"
+                  icon="copy"
+                  onClick={async () => {
+                    const r = readPack(text);
+                    setCheckCopied(
+                      await copyText(checkPrompt(r.ok ? JSON.stringify(r.value, null, 1) : text)),
+                    );
+                  }}
+                >
+                  {checkCopied ? 'Kopiert!' : 'Prüf-Anleitung kopieren'}
+                </Button>
+                <Button
+                  variant="ghost"
+                  onClick={() => {
+                    setText('');
+                    setStep(0);
+                  }}
+                >
+                  Verbesserte Antwort einfügen
+                </Button>
+              </div>
+            </details>
           )}
           {out.warnings.length > 0 && (
             <details>

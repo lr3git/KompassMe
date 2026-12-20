@@ -1040,3 +1040,13 @@ summary.libhead {
   display: flex;
   align-items: center;
 }
+.tiles--2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.small-h {
+  font-size: 1em;
+  margin-bottom: 6px;
+}
+.howto {
+  border: 2px dashed var(--accent);
+}
