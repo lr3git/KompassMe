@@ -33,10 +33,15 @@ test('Drucken: choose sheets, preview, print with answer sheet, enter results af
   ])
     await expect(page.getByLabel(new RegExp(name))).toBeVisible();
   await page.getByLabel(/Lückenwörter/).check();
+  await expect(page.locator('.preview .p-answers')).toHaveCount(0);
   await page.getByLabel(/Lösungsblatt mitdrucken/).check();
-  await expect(page.locator('.preview .p-title')).toHaveText('Lernwörter abschreiben');
+  // the preview now shows the answer sheet under the sheet
+  await expect(page.locator('.preview .p-title').first()).toHaveText('Lernwörter abschreiben');
+  await expect(page.locator('.preview .p-answers .p-title')).toHaveText(
+    'Lösungen: Lernwörter abschreiben',
+  );
   await page.getByRole('button', { name: '2', exact: true }).click();
-  await expect(page.locator('.preview .p-title')).toHaveText('Lückenwörter');
+  await expect(page.locator('.preview .p-title').first()).toHaveText('Lückenwörter');
   await page.getByRole('button', { name: 'Drucken', exact: true }).click();
   // the sheets and the answer sheets are on the print page
   await expect(page.locator('#print-root .p-page')).toHaveCount(4);

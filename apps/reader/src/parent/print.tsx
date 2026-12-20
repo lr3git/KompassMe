@@ -245,7 +245,7 @@ export function PrintScreen({
           <div class="preview" aria-label="Vorschau des Blatts">
             {shown ? (
               <div class="preview__page">
-                <SheetView sheet={shown} pack={entry.pack} answers={false} />
+                <SheetView sheet={shown} pack={entry.pack} answers={answers} />
               </div>
             ) : (
               <p class="muted">Wähle ein Blatt aus.</p>
