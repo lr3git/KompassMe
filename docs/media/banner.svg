@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 340" width="1280" height="340" role="img" aria-label="KompassMe – aus Schulstoff wird tägliches Üben">
+  <rect width="1280" height="340" rx="28" fill="#F6F1EA"/>
+  <!-- the learning path, as on Meine Karte -->
+  <path d="M300 300 C 440 300, 500 272, 640 272 S 880 304, 1040 292 S 1170 262, 1205 236" fill="none" stroke="#E2D3B1" stroke-width="22" stroke-linecap="round"/>
+  <path d="M300 300 C 440 300, 500 272, 640 272 S 880 304, 1040 292 S 1170 262, 1205 236" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-dasharray="2 12" stroke-linecap="round"/>
+  <circle cx="640" cy="272" r="11" fill="#FFFFFF" stroke="#22313F" stroke-width="3"/>
+  <path d="M880 300 q 6 -26 30 -24 q 22 2 24 24 q -27 8 -54 0 z" fill="#A3A7AD" stroke="#22313F" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M1205 236 V 178" stroke="#22313F" stroke-width="4" stroke-linecap="round"/>
+  <path d="M1207 180 L 1245 194 L 1207 208 Z" fill="#C2571A" stroke="#22313F" stroke-width="3" stroke-linejoin="round"/>
+  <!-- compass -->
+  <g transform="translate(70 66) scale(0.95)">
+    <circle cx="105" cy="105" r="92" fill="#E4F0F2" stroke="#1F6F7F" stroke-width="8"/>
+    <circle cx="105" cy="105" r="70" fill="none" stroke="#1F6F7F" stroke-width="2" stroke-dasharray="3 7"/>
+    <path d="M105 35 L120 105 L105 175 L90 105 Z" fill="#FFFFFF" stroke="#1F6F7F" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M105 35 L120 105 L90 105 Z" fill="#C2571A"/>
+    <circle cx="105" cy="105" r="8" fill="#22313F"/>
+  </g>
+  <text x="320" y="112" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="76" font-weight="800" fill="#22313F" letter-spacing="-1">KompassMe</text>
+  <text x="324" y="160" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="28" fill="#4A5A68">Aus Schulstoff wird tägliches Üben – kostenlos, ohne Werbung,</text>
+  <text x="324" y="196" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="28" fill="#4A5A68">ohne Konto. Alles bleibt auf dem Gerät.</text>
+</svg>

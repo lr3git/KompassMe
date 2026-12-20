@@ -27,6 +27,7 @@ export const ALLOWED_PREFIXES = [
   'packages/ui/fonts/',
   'apps/reader/public/',
   'apps/studio/public/',
+  'docs/media/',
 ];
 
 const PRIVATE_MARKERS = [/"origin"\s*:\s*"source-photo"/, /"private"\s*:\s*true/];

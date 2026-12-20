@@ -23,11 +23,11 @@ project owner). This folder keeps milestone summaries and decisions that matter 
 | Milestone | Status |
 | --- | --- |
 | M0 · Setup | done |
-| M1 · Core v1 | done, waiting for the gate |
+| M1 · Core v1 | done |
 | M2 · Design prototype | done |
 | M3 · App MVP | done (gate 2026-12-20); version 0.9.1 adds change log 15 and 17 (pack part) |
 | M3b · Printable sheets | done, version 0.10.0 (change log 17, 18) |
-| M4 · Prompt kit | – |
+| M4 · Prompt kit | done, version 0.11.1 (change log 19: benchmark with Claude; ChatGPT and Gemini in M7) |
 | M5 · Lern-Studio | – |
 | M6 · Extras | – |
 | M7 · Pilot and v1.0 | – |
