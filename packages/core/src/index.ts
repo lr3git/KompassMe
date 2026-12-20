@@ -15,3 +15,5 @@ export * from './reader.ts';
 export * from './repair.ts';
 export * from './checks.ts';
 export * from './grammar.ts';
+export * from './path.ts';
+export * from './paper.ts';

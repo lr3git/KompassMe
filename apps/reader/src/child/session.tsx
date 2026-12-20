@@ -9,6 +9,7 @@ import {
   letterDiff,
   peek,
   rng,
+  rockRound,
   statement,
   type PackIndex,
   type Question,
@@ -43,28 +44,37 @@ export function planRound(
   child: Child,
   entry: ShelfEntry,
   extra: boolean,
+  rockTopic?: string,
 ): Step[] {
   const p = structuredClone(store.progress(child.id, entry.id));
   const idx = store.idx(child.id, entry);
-  return buildSession(p, idx, today(), rng(Date.now() % 100000), extra).steps;
+  const rnd = rng(Date.now() % 100000);
+  if (rockTopic) return rockRound(p, idx, today(), rockTopic, rnd);
+  return buildSession(p, idx, today(), rnd, extra).steps;
 }
 
 export function Session({
   child,
   entry,
   extra,
+  rockTopic,
   onEnd,
   onPause,
 }: {
   child: Child;
   entry: ShelfEntry;
   extra: boolean;
+  /** "Steine wegräumen": a short round on the cards behind one rock */
+  rockTopic?: string;
   onEnd: (r: SessionResult) => void;
   onPause: () => void;
 }) {
   const store = useStore();
   const idx = store.idx(child.id, entry);
-  const steps = useMemo(() => planRound(store, child, entry, extra), [entry.id, extra]);
+  const steps = useMemo(
+    () => planRound(store, child, entry, extra, rockTopic),
+    [entry.id, extra, rockTopic],
+  );
   const [i, setI] = useState(0);
   const score = useRef({ answered: 0, right: 0 });
   const planned = steps.filter((s) => s.kind === 'q').length;

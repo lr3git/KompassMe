@@ -18,6 +18,8 @@ import {
   type Tense,
   type WordInfo,
 } from './grammar.ts';
+import { tidy } from './text.ts';
+import { PAPER_KINDS, type PaperTask } from './paper.ts';
 import { BANDS, bandForAge, LEGACY_BANDS } from './bands.ts';
 import { SKILL_KINDS } from './maths.ts';
 import type { BandId, Json, Pack, Picture, SourceRef, Unit } from './types.ts';
@@ -435,6 +437,59 @@ export function compile(
     keys.forEach((k) => delete c[k]);
     return c;
   };
+  // Papieraufgaben: tasks for printed sheets, written from the material, each with a source
+  // part and a model answer for the parent.
+  const paperOf = (t: Json): PaperTask[] => {
+    if (t.paper == null) return [];
+    const where = `Thema „${t.name || t.id}“, Papieraufgaben`;
+    if (!Array.isArray(t.paper)) {
+      err(where, '"paper" muss eine Liste von Aufgaben sein.');
+      return [];
+    }
+    const out: PaperTask[] = [];
+    t.paper.forEach((x: Json, i: number) => {
+      const w = `${where} ${i + 1}`;
+      if (!x || typeof x !== 'object')
+        return err(w, 'Jede Papieraufgabe ist ein Objekt mit "task", "answer" und "source".');
+      const task = typeof x.task === 'string' ? tidy(x.task) : '';
+      const answer = typeof x.answer === 'string' ? tidy(x.answer) : '';
+      if (!task) err(w, '"task" fehlt: die Aufgabe, wie sie auf dem Blatt steht.');
+      else if (task.length > 400) err(w, '"task" ist zu lang (höchstens 400 Zeichen).');
+      if (!answer) err(w, '"answer" fehlt: eine Musterlösung für die Eltern.');
+      else if (answer.length > 600) err(w, '"answer" ist zu lang (höchstens 600 Zeichen).');
+      const kind = x.kind ?? 'question';
+      if (!PAPER_KINDS.includes(kind))
+        err(w, `"kind" muss eins davon sein: ${PAPER_KINDS.join(', ')}.`);
+      if (typeof x.source !== 'string' || !x.source)
+        err(
+          w,
+          '"source" fehlt: der Teil des Materials, aus dem die Aufgabe kommt (z. B. "s1/p2").',
+        );
+      else {
+        const r = parseRef(x.source, null);
+        if (!r || !srcIds.has(r.sourceId) || (r.part && !parts[r.sourceId + '/' + r.part]))
+          err(w, `Die Quelle "${x.source}" gibt es nicht. Nimm eine id wie "s1/p2" aus "sources".`);
+      }
+      const words = Array.isArray(x.words)
+        ? x.words.filter((v: Json) => typeof v === 'string')
+        : [];
+      const lines = Number.isInteger(x.lines)
+        ? Math.max(1, Math.min(12, x.lines))
+        : kind === 'calc'
+          ? 4
+          : 3;
+      out.push({
+        id: `${t.id}-paper-${i + 1}`,
+        kind,
+        task,
+        answer,
+        source: x.source,
+        ...(words.length ? { words } : {}),
+        lines,
+      });
+    });
+    return out;
+  };
   const imageList = Object.values(images);
   const pack: Pack = {
     schema: '1.0',
@@ -446,6 +501,7 @@ export function compile(
       locale: src.locale || 'de-AT',
       created: src.created || options.today || dateStr(new Date()),
       examDate: src.examDate || null,
+      subject: typeof src.subject === 'string' ? tidy(src.subject) : '',
       icon: src.icon || 'book',
       ...(src.startTitle ? { startTitle: src.startTitle } : {}),
       private: imageList.some((i) => i.origin === 'source-photo'),
@@ -472,7 +528,10 @@ export function compile(
       ...strip(learnerIn, ['band', 'age']),
     },
     sources,
-    topics: (src.topics || []).map((t: Json) => strip(t, ['units'])),
+    topics: (src.topics || []).map((t: Json) => {
+      const paper = paperOf(t);
+      return { ...strip(t, ['units', 'paper']), ...(paper.length ? { paper } : {}) };
+    }),
     pools: src.pools || {},
     relations: (src.relations || []).map((r: Json) => strip(r, ['idPrefix', 'idFrom'])),
     groups: (src.groups || []).map((g: Json) => strip(g, ['idPrefix', 'imageAlt'])),

@@ -53,10 +53,12 @@ export const de = {
     ` – ${n} ${n === 1 ? 'knifflige Frage üben wir' : 'knifflige Fragen üben wir'} bald noch einmal.`,
   restDay: 'Ein Ruhetag pro Woche ist erlaubt – dein Feuer geht nicht aus.',
   gotStronger: 'Stärker geworden',
-  mapGrows: 'Deine Karte wächst',
-  mapHint: 'Schau nach, welche Inseln du schon entdeckt hast.',
-  mapExplain:
-    'Grün wird eine Insel, wenn du ihre Karten sicher kannst. Die Fahne zeigt: ganz entdeckt!',
+  mapGrows: 'Dein Weg wird länger',
+  mapHint: 'Schau nach, wie weit du auf deinem Weg schon bist.',
+  pathExplain: 'Jede Karte, die du sicher kannst, bringt dich einen Schritt weiter.',
+  pathRocks:
+    'Jede sichere Karte bringt dich einen Schritt weiter. Tipp auf einen Stein, dann räumst du ihn weg.',
+  pathAllDone: 'Geschafft! Du kannst alle Karten sicher. Kurz wiederholen hält sie frisch.',
   practiceIntro: 'Such dir aus, was du üben willst.',
   back: 'Zurück',
   saveProblem:

@@ -141,7 +141,16 @@ test('migration 0.2 → 1.0: the Sonnensystem example converts without loss', ()
     resolveFile: svg,
     today: '2026-11-29',
   }).pack;
-  const strip = (p: typeof fromOld) => ({ ...p, pack: { ...p.pack, meta: null } });
+  // subject and Papieraufgaben came later (change log 17) and are not in the old file
+  const strip = (p: typeof fromOld) => ({
+    ...p,
+    pack: { ...p.pack, meta: null, subject: '' },
+    topics: p.topics.map((t) => {
+      const c = { ...t };
+      delete c.paper;
+      return c;
+    }),
+  });
   assert.deepEqual(strip(fromOld), strip(fromNew));
   // An old compiled pack gets the new band, the privacy flag and meta.
   const oldPack = {

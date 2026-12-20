@@ -125,7 +125,7 @@ export const reviewCap = (band: Band, fresh: number) =>
 export interface Step {
   kind: 'q' | 'short';
   id: string;
-  phase: 'warm' | 'new' | 'mix' | 'bonus' | 'skill';
+  phase: 'warm' | 'new' | 'mix' | 'bonus' | 'skill' | 'rock';
   level?: number;
 }
 

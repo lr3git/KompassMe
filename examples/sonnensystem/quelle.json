@@ -193,6 +193,15 @@
           "supporting": true,
           "source": "s1/p3"
         }
+      ],
+      "paper": [
+        {
+          "kind": "question",
+          "task": "Schreib die acht Planeten der Reihe nach auf, von der Sonne aus.",
+          "answer": "Merkur, Venus, Erde, Mars, Jupiter, Saturn, Uranus, Neptun",
+          "source": "s1/p1",
+          "lines": 3
+        }
       ]
     },
     {
@@ -295,11 +304,21 @@
           "bonus": true,
           "origin": "bonus-web"
         }
+      ],
+      "paper": [
+        {
+          "kind": "explain",
+          "task": "Erkläre mit eigenen Worten, warum es Tag und Nacht gibt.",
+          "answer": "Die Erde dreht sich einmal am Tag um sich selbst. Die Seite, die zur Sonne zeigt, hat Tag; die andere Seite hat Nacht.",
+          "source": "s1/p4",
+          "lines": 4
+        }
       ]
     }
   ],
   "meta": {
     "madeWith": "hand",
     "checked": true
-  }
+  },
+  "subject": "Sachunterricht"
 }

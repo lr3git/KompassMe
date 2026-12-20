@@ -64,6 +64,7 @@ function PackCard({ entry, onToast }: { entry: ShelfEntry; onToast: (t: string) 
         <div class="stack gap4">
           <h3 class="h2">{p.pack.title}</h3>
           <span class="muted small">
+            {p.pack.subject ? p.pack.subject + ' · ' : ''}
             {p.pack.subtitle ? p.pack.subtitle + ' · ' : ''}
             {shown} Karten{entry.hidden.length ? ` (${entry.hidden.length} ausgeblendet)` : ''}
             {p.pack.private && (
@@ -431,8 +432,14 @@ function AddPack({ onClose }: { onClose: (title?: string) => void }) {
           <div class="notice notice--good">
             <Icon name="check" />
             <span>
-              „{pack.pack.title}“ ist in Ordnung: {pack.units.length} Karten.
-              {out.repairs.length > 0 && ` (${out.repairs.join(' ')})`}
+              „{pack.pack.title}“ ist in Ordnung: {pack.units.length} Karten
+              {(() => {
+                const n = pack.topics.reduce((k, t) => k + (t.paper?.length ?? 0), 0);
+                return n
+                  ? ` und ${n} ${n === 1 ? 'Papieraufgabe' : 'Papieraufgaben'} zum Ausdrucken`
+                  : '';
+              })()}
+              .{out.repairs.length > 0 && ` (${out.repairs.join(' ')})`}
             </span>
           </div>
           {out.grammar && (

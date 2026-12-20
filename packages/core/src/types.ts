@@ -60,6 +60,8 @@ export interface Topic {
   name: string;
   hint?: string;
   color?: string;
+  /** Papieraufgaben for printed sheets */
+  paper?: import('./paper.ts').PaperTask[];
 }
 
 export interface PackHeader {
@@ -70,6 +72,8 @@ export interface PackHeader {
   locale: string;
   created: string;
   examDate: string | null;
+  /** school subject, e.g. Sachunterricht, Deutsch, Mathematik (may be empty) */
+  subject?: string;
   icon: string;
   startTitle?: string;
   /** true when the pack contains pictures cut from the material: family use only */

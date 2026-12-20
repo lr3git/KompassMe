@@ -48,5 +48,16 @@ export function validatePack(pack: Json, sizeBytes?: number): string[] {
   });
   if (p.pack.private !== p.images.some((i) => i.origin === 'source-photo'))
     errs.push('Die Kennzeichnung „privat“ passt nicht zu den Bildern im Paket.');
+  // Papieraufgaben: plain text only, with limits, so a pack cannot carry anything else.
+  for (const t of Array.isArray(pack.topics) ? pack.topics : [])
+    for (const x of Array.isArray(t?.paper) ? t.paper : [])
+      if (
+        !x ||
+        typeof x.task !== 'string' ||
+        typeof x.answer !== 'string' ||
+        x.task.length > 400 ||
+        x.answer.length > 600
+      )
+        errs.push(`Eine Papieraufgabe im Thema „${t.name}“ ist beschädigt.`);
   return errs;
 }

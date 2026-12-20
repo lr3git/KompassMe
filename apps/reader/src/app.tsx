@@ -17,7 +17,7 @@ type Nav =
   | { s: 'who' }
   | { s: 'home'; view: ChildView }
   | { s: 'picture' }
-  | { s: 'session'; packId: string; extra: boolean }
+  | { s: 'session'; packId: string; extra: boolean; rock?: string }
   | { s: 'done'; result: SessionResult }
   | { s: 'map'; packId: string; from: 'home' | 'done' }
   | { s: 'gate' }
@@ -106,17 +106,26 @@ function Screens() {
     if (!e) return null;
     return (
       <Session
-        key={nav.packId + nav.extra}
+        key={nav.packId + nav.extra + (nav.rock || '')}
         child={child}
         entry={e}
         extra={nav.extra}
-        onPause={() => go({ s: 'home', view: 'today' })}
+        rockTopic={nav.rock}
+        onPause={() =>
+          go(
+            nav.rock
+              ? { s: 'map', packId: nav.packId, from: 'home' }
+              : { s: 'home', view: 'today' },
+          )
+        }
         onEnd={(result) =>
-          result.planned === 0 && !nav.extra
-            ? go({ s: 'session', packId: nav.packId, extra: true })
-            : result.answered === 0
-              ? go({ s: 'home', view: 'today' })
-              : go({ s: 'done', result })
+          nav.rock
+            ? go({ s: 'map', packId: nav.packId, from: 'home' })
+            : result.planned === 0 && !nav.extra
+              ? go({ s: 'session', packId: nav.packId, extra: true })
+              : result.answered === 0
+                ? go({ s: 'home', view: 'today' })
+                : go({ s: 'done', result })
         }
       />
     );
@@ -142,6 +151,7 @@ function Screens() {
         child={child}
         entry={e}
         onBack={() => go({ s: 'home', view: nav.from === 'done' ? 'today' : 'map' })}
+        onRock={(topic) => go({ s: 'session', packId: nav.packId, extra: true, rock: topic })}
       />
     );
   }

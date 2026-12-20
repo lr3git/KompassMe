@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { compile, repairPrompt } from '../src/index.ts';
-import { readJson } from './helpers.ts';
+import { compile, packFileName, repairPrompt } from '../src/index.ts';
+import { compileExample, readJson } from './helpers.ts';
 
 /** A small valid Quelle; each broken case changes one thing. */
 const base = () => ({
@@ -244,4 +244,46 @@ test('the example template is still valid with the old age band', () => {
   });
   assert.deepEqual(r.errors, []);
   assert.equal(r.pack.learner.band, '10-11');
+});
+
+test('Papieraufgaben: copied with ids, checked for task, answer and source; file names', () => {
+  const ok = compileExample('sonnensystem');
+  assert.deepEqual(ok.errors, []);
+  assert.equal(ok.pack.pack.subject, 'Sachunterricht');
+  assert.equal(ok.pack.topics[0].paper![0].id, 'pl-paper-1');
+  assert.equal(ok.pack.topics[0].paper![0].lines, 3);
+  assert.equal(packFileName(ok.pack), 'KompassMe_Sachunterricht_Sonnensystem.lernpaket');
+  assert.equal(
+    packFileName(ok.pack, '2026-12-15'),
+    'KompassMe_Sachunterricht_Sonnensystem_Test-2026-12-15.lernpaket',
+  );
+  const words = compileExample('lernwoerter').pack;
+  assert.equal(packFileName(words), 'KompassMe_Deutsch_Lernwoerter-Woche-12.lernpaket');
+  const bad = compile({
+    schema: '1.0',
+    id: 'p',
+    title: 'Körperteile',
+    sources: [{ id: 's1', kind: 'photo', name: 'Blatt', parts: [{ id: 'p1', what: 'x' }] }],
+    topics: [
+      {
+        id: 't',
+        name: 'Körper',
+        units: [{ q: 'Wie viele Finger hat eine Hand?', answer: 'fünf', source: 's1/p1' }],
+        paper: [
+          { task: 'Zeichne einen Körper.', source: 's1/p1' },
+          { task: 'Schreib Sätze.', answer: 'Beispiel', source: 's1/p9', kind: 'poem' },
+          'kein Objekt',
+        ],
+      },
+    ],
+  });
+  const m = bad.errors.map((e) => e.message).join('\n');
+  assert.match(m, /"answer" fehlt/);
+  assert.match(m, /Die Quelle "s1\/p9" gibt es nicht/);
+  assert.match(m, /"kind" muss eins davon sein/);
+  assert.match(m, /Jede Papieraufgabe ist ein Objekt/);
+  assert.equal(
+    packFileName(compile({ id: 'x', title: 'Körperteile', topics: [] }).pack),
+    'KompassMe_Koerperteile.lernpaket',
+  );
 });

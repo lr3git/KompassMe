@@ -50,6 +50,10 @@
       "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
       "description": "Test date, or null. Parents can also set it in the app."
     },
+    "subject": {
+      "type": "string",
+      "description": "School subject as the material or the parent names it, e.g. \"Sachunterricht\", \"Deutsch\", \"Mathematik\". Used in the file name and to sort packs."
+    },
     "promptVersion": {
       "type": "string",
       "description": "Version of the prompt that produced this file (prompt kit)."
@@ -308,6 +312,48 @@
             "type": "array",
             "items": {
               "$ref": "#/$defs/unit"
+            }
+          },
+          "paper": {
+            "type": "array",
+            "description": "Papieraufgaben for printed sheets: tasks like the ones in the material that the app cannot make from the cards (write sentences with the Lernwörter, word problems, explain in your own words). Only from the material; each with the source part and a model answer for the parent.",
+            "items": {
+              "type": "object",
+              "required": ["task", "answer", "source"],
+              "properties": {
+                "kind": {
+                  "enum": ["question", "sentence", "calc", "explain", "draw"],
+                  "description": "question (answer in words, default), sentence (write sentences with \"words\"), calc (word problem), explain (in your own words), draw (draw or label)."
+                },
+                "task": {
+                  "type": "string",
+                  "maxLength": 400,
+                  "description": "The task as printed for the child, in the child's language and level."
+                },
+                "answer": {
+                  "type": "string",
+                  "maxLength": 600,
+                  "description": "Model answer for the parent's answer sheet."
+                },
+                "source": {
+                  "type": "string",
+                  "description": "Part of the material, e.g. \"s1/p2\"."
+                },
+                "words": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "description": "Lernwörter to use in a sentence task."
+                },
+                "lines": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 12,
+                  "description": "Writing lines to leave (default 3, calc 4)."
+                }
+              },
+              "additionalProperties": false
             }
           }
         }

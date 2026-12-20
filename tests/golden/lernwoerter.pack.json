@@ -8,6 +8,7 @@
   "locale": "de-AT",
   "created": "2026-11-29",
   "examDate": null,
+  "subject": "Deutsch",
   "icon": "book",
   "private": false,
   "settings": {
@@ -55,7 +56,22 @@
  "topics": [
   {
    "id": "w",
-   "name": "Lernwörter"
+   "name": "Lernwörter",
+   "paper": [
+    {
+     "id": "w-paper-1",
+     "kind": "sentence",
+     "task": "Schreib zu jedem Wort einen eigenen Satz.",
+     "answer": "Zum Beispiel: Ich fahre mit dem Fahrrad. Die Straße ist lang. Die Biene sitzt auf der Blume.",
+     "source": "s1/p1",
+     "words": [
+      "Fahrrad",
+      "Straße",
+      "Biene"
+     ],
+     "lines": 6
+    }
+   ]
   }
  ],
  "pools": {},

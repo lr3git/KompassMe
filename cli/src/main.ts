@@ -7,7 +7,7 @@
  *
  * build reads <folder>/quelle.json (pictures from <folder>), optional zweitlesung.json and material.txt,
  * and writes into the output folder (default: <folder>):
- *   <id>.lernpaket   the pack the app loads
+ *   KompassMe_<Fach>_<Titel>[_Test-Datum].lernpaket   the pack the app loads
  *   kurzpruefung.md  the short review for the parent (about five minutes)
  *   pruefbericht.md  the full report
  *   zweitlesung.md   the task for the independent second reader
@@ -23,6 +23,7 @@ import {
   dateStr,
   migrateQuelle,
   overlapCheck,
+  packFileName,
   readSecondReading,
   secondReadingTask,
   type FileResolver,
@@ -127,7 +128,7 @@ export function build(dir: string, opts: { out?: string; today?: string } = {}):
     if (!check.problems.length) write('zweitlesung.md', secondReadingTask(pack, cl));
     return { ok: false, written, messages };
   }
-  write(`${pack.pack.id}.lernpaket`, JSON.stringify(pack) + '\n');
+  write(packFileName(pack), JSON.stringify(pack) + '\n');
   write('kurzpruefung.md', shortReview(pack, ctx));
   write('pruefbericht.md', fullReport(pack, check, ctx));
   write('zweitlesung.md', secondReadingTask(pack, cl));

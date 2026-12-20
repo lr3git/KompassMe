@@ -8,6 +8,7 @@
   "locale": "de-AT",
   "created": "2026-11-29",
   "examDate": null,
+  "subject": "Sachunterricht",
   "icon": "star",
   "private": false,
   "settings": {
@@ -73,13 +74,33 @@
    "id": "pl",
    "name": "Planeten",
    "hint": "Reihenfolge, Gesteinsplaneten, Besonderheiten",
-   "color": "sea"
+   "color": "sea",
+   "paper": [
+    {
+     "id": "pl-paper-1",
+     "kind": "question",
+     "task": "Schreib die acht Planeten der Reihe nach auf, von der Sonne aus.",
+     "answer": "Merkur, Venus, Erde, Mars, Jupiter, Saturn, Uranus, Neptun",
+     "source": "s1/p1",
+     "lines": 3
+    }
+   ]
   },
   {
    "id": "em",
    "name": "Sonne, Erde und Mond",
    "hint": "Tag, Jahr, Mondphasen",
-   "color": "sun"
+   "color": "sun",
+   "paper": [
+    {
+     "id": "em-paper-1",
+     "kind": "explain",
+     "task": "Erkläre mit eigenen Worten, warum es Tag und Nacht gibt.",
+     "answer": "Die Erde dreht sich einmal am Tag um sich selbst. Die Seite, die zur Sonne zeigt, hat Tag; die andere Seite hat Nacht.",
+     "source": "s1/p4",
+     "lines": 4
+    }
+   ]
   }
  ],
  "pools": {

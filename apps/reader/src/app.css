@@ -732,3 +732,42 @@
   display: grid;
   gap: 4px;
 }
+.pathmap {
+  position: relative;
+}
+.pathmap .map {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.pathmap__me {
+  position: absolute;
+  transform: translate(-50%, -78%);
+  filter: drop-shadow(0 3px 4px rgb(0 0 0 / 0.25));
+  border-radius: 50%;
+  border: 3px solid #fff;
+  line-height: 0;
+  pointer-events: none;
+}
+.rock {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+.rock svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.rock:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 4px;
+  border-radius: 12px;
+}

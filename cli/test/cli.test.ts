@@ -16,9 +16,9 @@ test('building the same folder twice gives identical files', () => {
   assert.ok(build(join(ROOT, 'examples/sonnensystem'), { out: b, today: '2026-11-29' }).ok);
   const files = readdirSync(a).sort();
   assert.deepEqual(files, [
+    'KompassMe_Sachunterricht_Sonnensystem.lernpaket',
     'kurzpruefung.md',
     'pruefbericht.md',
-    'sonnensystem-beispiel.lernpaket',
     'zweitlesung.md',
   ]);
   files.forEach((f) =>

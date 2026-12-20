@@ -156,7 +156,18 @@
           "sentence": "Mein Zimmer ist aufgeräumt.",
           "source": "s1/p1"
         }
+      ],
+      "paper": [
+        {
+          "kind": "sentence",
+          "task": "Schreib zu jedem Wort einen eigenen Satz.",
+          "answer": "Zum Beispiel: Ich fahre mit dem Fahrrad. Die Straße ist lang. Die Biene sitzt auf der Blume.",
+          "source": "s1/p1",
+          "words": ["Fahrrad", "Straße", "Biene"],
+          "lines": 6
+        }
       ]
     }
-  ]
+  ],
+  "subject": "Deutsch"
 }
