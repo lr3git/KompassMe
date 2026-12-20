@@ -1,14 +1,30 @@
 // Writes the prompt kit (prompts/*.md) from the core generator. With --check it only compares,
 // so CI fails when the schema or examples changed but the kit was not regenerated.
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
-import { checkPrompt, makePrompt, PROMPT_VERSION } from '../packages/core/src/index.ts';
+import {
+  assistantInstructions,
+  assistantSetup,
+  checkPrompt,
+  makePrompt,
+  PROMPT_VERSION,
+} from '../packages/core/src/index.ts';
 
 const files = {
   'prompts/prompt-make-wissen.de.md': makePrompt({ kind: 'wissen', band: '8-9' }),
-  'prompts/prompt-make-lernwoerter.de.md': makePrompt({ kind: 'woerter', band: '8-9', subject: 'Deutsch' }),
-  'prompts/prompt-make-rechnen.de.md': makePrompt({ kind: 'rechnen', band: '8-9', subject: 'Mathematik' }),
+  'prompts/prompt-make-lernwoerter.de.md': makePrompt({
+    kind: 'woerter',
+    band: '8-9',
+    subject: 'Deutsch',
+  }),
+  'prompts/prompt-make-rechnen.de.md': makePrompt({
+    kind: 'rechnen',
+    band: '8-9',
+    subject: 'Mathematik',
+  }),
   'prompts/prompt-make-gemischt.de.md': makePrompt({ kind: 'gemischt', band: '8-9' }),
   'prompts/prompt-check.de.md': checkPrompt(),
+  'prompts/assistant-instructions.de.md': assistantInstructions(),
+  'prompts/assistant-setup.de.md': assistantSetup(),
 };
 const check = process.argv.includes('--check');
 let stale = [];
@@ -25,4 +41,6 @@ if (check && stale.length) {
   console.error('Prompt kit is out of date. Run "npm run prompts".\n' + stale.join('\n'));
   process.exit(1);
 }
-console.log(check ? 'prompt kit up to date' : `prompt kit written (${Object.keys(files).length} files)`);
+console.log(
+  check ? 'prompt kit up to date' : `prompt kit written (${Object.keys(files).length} files)`,
+);

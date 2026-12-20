@@ -11,3 +11,4 @@ apps/prototype/dist-single
 apps/reader/dist-single
 packages/pictures/svgs.generated.ts
 prompts/prompt-*.md
+prompts/assistant-*.md

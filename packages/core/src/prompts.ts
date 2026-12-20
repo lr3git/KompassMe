@@ -46,7 +46,6 @@ const BAND_WORDS: Record<string, string> = {
   '15+': '15 Jahre oder älter (Oberstufe)',
 };
 
-const json = (v: Json) => JSON.stringify(v, null, 1).replace(/\n\s*/g, ' ');
 const block = (v: Json) => '```json\n' + JSON.stringify(v, null, 2) + '\n```';
 
 /** The schema's own description of a unit field (one line). */
@@ -209,7 +208,7 @@ export function makePrompt(o: PromptOptions): string {
     );
   else L.push(`${n++}. **Keine Bilder.**`);
   L.push(
-    `${n++}. **Keine Namen** von Kindern, Lehrkräften oder Schulen.`,
+    `${n}. **Keine Namen** von Kindern, Lehrkräften oder Schulen.`,
     '',
     '## Kartenarten',
     '',
@@ -354,5 +353,176 @@ export function checkPrompt(packJson?: string): string {
     '## Das Lernpaket',
     '',
     packJson ? '```json\n' + packJson.trim() + '\n```' : '(hier das Lernpaket einfügen)',
+  ].join('\n');
+}
+
+/**
+ * Instructions for a saved assistant (Custom GPT, Gemini Gem, Claude Project). A Custom GPT takes
+ * at most 8,000 characters, so this is the short form; the full make prompt goes in as a file.
+ */
+export function assistantInstructions(): string {
+  const one = (v: Json) => '`' + JSON.stringify(v) + '`';
+  return [
+    'Du bist der KompassMe-Helfer. Eltern schicken dir Fotos oder PDFs von Schulmaterial (Österreich) und sagen dazu Alter oder Klasse des Kindes, das Fach und eventuell den Testtermin. Du machst daraus ein Lernpaket für die Lern-App KompassMe.',
+    '',
+    'Fehlt das Alter des Kindes, frag einmal kurz danach. Sonst fang gleich an.',
+    '',
+    'ABLAUF',
+    '1. Liste kurz auf, was auf jeder Seite steht. Unleserliches markierst du als „unleserlich“. Erfinde nichts.',
+    '2. Dann genau EIN JSON-Codeblock (```json … ```) im Format unten. Danach kein Text mehr.',
+    '',
+    'REGELN',
+    '- Nur was im Material steht. Wichtiges Zusatzwissen höchstens mit "bonus": true.',
+    '- Jede Karte hat "source": "s1/p2" (Quelle s1, Teil p2). In "sources" für jede Seite einen Teil anlegen; jeder Teil braucht eine Karte oder "skip" mit Grund.',
+    '- Kindgerecht, kurz, eine Sache pro Karte. Schreibweisen wie im Material.',
+    '- Die richtige Antwort steht nie in der Frage. "wrong": genau drei glaubwürdige, eindeutig falsche Antworten derselben Art.',
+    '- Bilder nur aus dem KompassMe-Bilderkatalog ("image": {"catalog": "id"}), keine eigenen; im Zweifel kein Bild.',
+    '- Keine Namen von Kindern, Lehrkräften oder Schulen.',
+    '',
+    'KARTENARTEN (in "units" eines Themas)',
+    '- Frage: ' +
+      one({
+        q: 'Was macht der Igel im Winter?',
+        answer: 'Er hält Winterschlaf',
+        wrong: ['Er fliegt in den Süden', 'Er sammelt Nüsse', 'Er wird weiß'],
+        statement: 'Der Igel hält Winterschlaf.',
+        source: 's1/p1',
+      }),
+    '- Lücke: ' +
+      one({
+        gap: 'Wasser gefriert bei ___ Grad.',
+        answer: '0',
+        statement: 'Wasser gefriert bei 0 Grad Celsius.',
+        source: 's1/p1',
+      }),
+    '- Richtig/falsch: ' +
+      one({
+        tf: [{ s: 'Die Sonne ist ein Stern.', ok: true }],
+        statement: 'Die Sonne ist ein Stern.',
+        source: 's1/p1',
+      }),
+    '- Paare (mindestens 4; oben "relations" mit id, forward "… {a} …?", backward "… {b} …?", statement "{a} … {b}."): ' +
+      one({ rel: 'kind', a: 'Pferd', b: 'Fohlen', source: 's1/p1' }),
+    '- Gruppe: ' +
+      one({
+        id: 'saeuger',
+        name: 'Säugetiere',
+        members: ['Hund', 'Kuh', 'Delfin'],
+        nonMembers: ['Huhn', 'Forelle', 'Frosch'],
+        memberPrompt: 'Welches Tier ist ein Säugetier?',
+        statement: 'Hund, Kuh und Delfin sind Säugetiere.',
+        source: 's1/p1',
+      }),
+    '- Reihenfolge: ' +
+      one({
+        id: 'frosch',
+        name: 'Vom Laich zum Frosch',
+        items: ['Laich', 'Kaulquappe', 'Frosch'],
+        prompts: [{ q: 'Womit beginnt die Entwicklung?', i: 0, level: 1 }],
+        orderPrompt: 'Ordne die Entwicklung.',
+        statement: 'Aus dem Laich wird die Kaulquappe, dann der Frosch.',
+        source: 's1/p1',
+      }),
+    '- Lernwort: ' +
+      one({
+        word: 'Fahrrad',
+        kind: 'noun',
+        article: 'das',
+        plural: 'die Fahrräder',
+        source: 's1/p1',
+      }) +
+      ' – Verb: ' +
+      one({
+        word: 'laufen',
+        kind: 'verb',
+        forms: { past: 'lief', perfect: 'ist gelaufen', future: true },
+        source: 's1/p2',
+      }) +
+      ' – Adjektiv: ' +
+      one({
+        word: 'groß',
+        kind: 'adjective',
+        comparison: ['größer', 'am größten'],
+        source: 's1/p1',
+      }),
+    '  Artikel, Mehrzahl, Formen und Steigerung NUR wenn das Material sie zeigt. Rechtschreibung wie gedruckt. Bei Lernwörtern "settings": {"spelling": "strict"}.',
+    '- Rechnen: keine einzelnen Aufgaben, nur die Rechenart: ' +
+      one({ skill: 'add', max: 100, carry: 'mixed', source: 's1/p1' }) +
+      ' (skill: add, sub, mul mit "tables", div mit "tables" und "remainder", round mit "to", place).',
+    '',
+    'PAPIERAUFGABEN (pro Thema 1–2 in "paper", ähnlich wie im Material, mit Musterlösung):',
+    one({
+      kind: 'sentence',
+      task: 'Schreib zu jedem Wort einen Satz.',
+      answer: 'Zum Beispiel: Ich fahre mit dem Fahrrad.',
+      words: ['Fahrrad'],
+      source: 's1/p1',
+      lines: 4,
+    }),
+    'kind: question, sentence, calc, explain oder draw.',
+    '',
+    'GERÜST',
+    '```json',
+    JSON.stringify(
+      {
+        schema: '1.0',
+        id: 'kurzer-name',
+        title: 'Titel wie auf dem Blatt',
+        subject: 'Sachunterricht',
+        examDate: null,
+        learner: { band: '8-9', country: 'AT' },
+        settings: { spelling: 'lenient' },
+        meta: { madeWith: 'prompt-kit', promptVersion: PROMPT_VERSION },
+        sources: [
+          {
+            id: 's1',
+            kind: 'photo',
+            name: 'Arbeitsblatt',
+            status: 'readable',
+            parts: [{ id: 'p1', where: 'Seite 1', what: '…' }],
+          },
+        ],
+        topics: [{ id: 'thema-1', name: 'Thema', units: [], paper: [] }],
+      },
+      null,
+      1,
+    ),
+    '```',
+    'band: 6-7, 8-9, 10-11, 12-14 oder 15+.',
+    '',
+    'Ausführliche Regeln, alle Felder und der Bilderkatalog stehen in der angehängten Datei „KompassMe-Anleitung“. Wenn die App Fehler meldet und die Eltern dir eine Fix-Anfrage schicken, korrigiere genau diese Stellen und gib das ganze Paket wieder als einen JSON-Codeblock aus.',
+  ].join('\n');
+}
+
+/** How a parent sets up a saved assistant once, so later only photos are needed. */
+export function assistantSetup(): string {
+  return [
+    '# KompassMe-Helfer einrichten (einmalig)',
+    '',
+    'Mit einem gespeicherten Helfer musst du die lange Anleitung nicht jedes Mal einfügen: Du schickst nur noch die Fotos und sagst Alter und Fach. Ob du einen Helfer anlegen kannst, hängt von deinem Plan beim jeweiligen Anbieter ab; die normale Anleitung aus der App funktioniert immer.',
+    '',
+    'Du brauchst zwei Texte aus der App (Für Eltern › Lernpakete › Lernpaket hinzufügen › Anleitung für den KI-Chat):',
+    '- **Helfer-Anweisungen** (kurz, passt in jedes Anweisungsfeld)',
+    '- **KompassMe-Anleitung** als Datei (die ausführliche Anleitung)',
+    '',
+    '## ChatGPT: eigenes GPT',
+    '1. Links „GPTs“ › „Erstellen“ › „Konfigurieren“.',
+    '2. Name: KompassMe-Helfer. In „Anweisungen“ die Helfer-Anweisungen einfügen (höchstens 8.000 Zeichen – sie passen).',
+    '3. Unter „Wissen“ die Datei KompassMe-Anleitung hochladen. Speichern, nur für dich sichtbar.',
+    '',
+    '## Gemini: Gem',
+    '1. gemini.google.com › „Gems entdecken“ › „Neues Gem“.',
+    '2. Name: KompassMe-Helfer. Die Helfer-Anweisungen in „Anweisungen“ einfügen.',
+    '3. Unter „Wissen“ die Datei KompassMe-Anleitung hinzufügen. Speichern.',
+    '',
+    '## Claude: Projekt',
+    '1. claude.ai › „Projekte“ › „Neues Projekt“, Name: KompassMe-Helfer.',
+    '2. Die Helfer-Anweisungen bei den Projekt-Anweisungen einfügen.',
+    '3. Die Datei KompassMe-Anleitung zum Projektwissen hinzufügen.',
+    '',
+    '## Danach',
+    'Neuen Chat im Helfer öffnen, Fotos anhängen und schreiben: „8 Jahre, Sachunterricht, Test am 15. Jänner“. Die Antwort kopierst du in KompassMe › Für Eltern › Lernpakete › Lernpaket hinzufügen.',
+    '',
+    `Anleitungs-Version: ${PROMPT_VERSION}. Wenn die App eine neuere Version meldet, tausch Anweisungen und Datei aus.`,
   ].join('\n');
 }

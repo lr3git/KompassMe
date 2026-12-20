@@ -104,3 +104,58 @@ test('prompt kit: a typical chat answer (list, then the JSON) is read by the app
   assert.equal(c.pack.pack.meta?.promptVersion, PROMPT_VERSION);
   assert.ok(checkPrompt('{"a":1}').includes('```json\n{"a":1}\n```'));
 });
+
+test('saved assistants: instructions fit a Custom GPT (8,000 characters); inline examples compile', async () => {
+  const { assistantInstructions } = await import('../src/index.ts');
+  const t = assistantInstructions();
+  assert.ok(t.length <= 7500, `${t.length} characters`);
+  const snippets = [...t.matchAll(/`(\{.*?\})`/g)].map((m) => JSON.parse(m[1]));
+  const units = snippets.filter((s) => s.source && !s.task);
+  assert.ok(units.length >= 8);
+  const src = {
+    schema: '1.0',
+    id: 'a',
+    title: 'A',
+    relations: [
+      {
+        id: 'kind',
+        forward: 'Wie heißt das Junge vom {a}?',
+        backward: 'Wessen Junges ist das {b}?',
+        statement: 'Das Junge vom {a} heißt {b}.',
+      },
+    ],
+    sources: [
+      {
+        id: 's1',
+        kind: 'photo',
+        name: 'B',
+        parts: [
+          { id: 'p1', what: 'x' },
+          { id: 'p2', what: 'y' },
+        ],
+      },
+    ],
+    topics: [
+      {
+        id: 't',
+        name: 'T',
+        units: units.flatMap((u) =>
+          u.rel
+            ? [
+                u,
+                { ...u, a: 'Schaf', b: 'Lamm' },
+                { ...u, a: 'Rind', b: 'Kalb' },
+                { ...u, a: 'Schwein', b: 'Ferkel' },
+              ]
+            : [u],
+        ),
+        paper: snippets.filter((s) => s.task),
+      },
+    ],
+  };
+  const r = compile(src);
+  assert.deepEqual(
+    r.errors.map((e) => e.message),
+    [],
+  );
+});
