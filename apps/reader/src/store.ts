@@ -19,6 +19,7 @@ import {
   progressKey,
   type Child,
   type Db,
+  type PrintedSheet,
   type ShelfEntry,
   type Snapshot,
   type StoreName,
@@ -42,6 +43,10 @@ export interface Store {
   setTestDate(childId: string, packId: string, date: string | null): void;
   answer(childId: string, entry: ShelfEntry, u: Unit, res: AnswerResult, now: Date): void;
   markBackup(when: string): void;
+  addPrinted(sheet: Omit<PrintedSheet, 'id'>): void;
+  /** enters the results the parent ticked and forgets the sheet */
+  enterResults(id: string, results: Record<number, boolean>, now: Date): number;
+  dropPrinted(id: string): void;
   snoozeBackup(when: string): void;
   restore(s: Snapshot): Promise<void>;
   /** the pack as one child sees it: their age group, without hidden cards */
@@ -206,6 +211,35 @@ export async function createStore(db: Db, today: string): Promise<Store> {
 
     markBackup(when) {
       snap.meta = { ...snap.meta, lastBackup: when, backupSnoozed: null };
+      write('meta', 'app', snap.meta);
+      changed();
+    },
+    addPrinted(sheet) {
+      const entry: PrintedSheet = { id: uid('blatt'), ...sheet };
+      const printed = [entry, ...(snap.meta.printed || [])].slice(0, 12);
+      snap.meta = { ...snap.meta, printed };
+      write('meta', 'app', snap.meta);
+      changed();
+    },
+    enterResults(id, results, now) {
+      const sheet = (snap.meta.printed || []).find((x) => x.id === id);
+      let n = 0;
+      if (sheet?.childId) {
+        const entry = snap.packs.find((p) => p.id === sheet.packId);
+        if (entry)
+          for (const it of sheet.items) {
+            const ok = results[it.n];
+            const u = store.idx(sheet.childId, entry).byId[it.unit];
+            if (ok === undefined || !u) continue;
+            store.answer(sheet.childId, entry, u, { ok, level: it.level, format: 'paper' }, now);
+            n++;
+          }
+      }
+      store.dropPrinted(id);
+      return n;
+    },
+    dropPrinted(id) {
+      snap.meta = { ...snap.meta, printed: (snap.meta.printed || []).filter((x) => x.id !== id) };
       write('meta', 'app', snap.meta);
       changed();
     },

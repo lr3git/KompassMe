@@ -17,3 +17,4 @@ export * from './checks.ts';
 export * from './grammar.ts';
 export * from './path.ts';
 export * from './paper.ts';
+export * from './print.ts';

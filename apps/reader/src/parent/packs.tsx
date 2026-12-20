@@ -13,10 +13,17 @@ import { today, useSnap, useStore } from '../context.ts';
 import { progressKey, type ShelfEntry } from '../db.ts';
 import { Avatar } from '../picture.tsx';
 import { readInput, type ReadOutcome } from '../addpack.ts';
+import { PrintScreen } from './print.tsx';
 
 export function Packs({ onToast }: { onToast: (t: string) => void }) {
   const snap = useSnap();
   const [adding, setAdding] = useState(false);
+  const [printing, setPrinting] = useState<string | null>(null);
+  const [query, setQuery] = useState('');
+  const lib = library(snap, today(), query);
+  const printEntry = snap.packs.find((p) => p.id === printing);
+  if (printEntry)
+    return <PrintScreen entry={printEntry} onBack={() => setPrinting(null)} onToast={onToast} />;
   if (adding)
     return (
       <AddPack
@@ -44,14 +51,104 @@ export function Packs({ onToast }: { onToast: (t: string) => void }) {
           </p>
         </Card>
       )}
-      {snap.packs.map((e) => (
-        <PackCard key={e.id} entry={e} onToast={onToast} />
+      {snap.packs.length >= 4 && (
+        <input
+          class="k-input"
+          type="search"
+          aria-label="Lernpakete suchen"
+          placeholder="Suchen: Titel oder Fach"
+          value={query}
+          onInput={(e) => setQuery((e.target as HTMLInputElement).value)}
+        />
+      )}
+      {lib.current.map((g) => (
+        <div key={g.subject} class="stack gap12">
+          <h3 class="libhead">{g.subject}</h3>
+          {g.packs.map((e) => (
+            <PackCard key={e.id} entry={e} onToast={onToast} onPrint={() => setPrinting(e.id)} />
+          ))}
+        </div>
       ))}
+      {lib.archive.length > 0 && (
+        <details class="stack gap12">
+          <summary class="libhead">
+            Archiv – Test vorbei ({lib.archive.reduce((n, g) => n + g.packs.length, 0)})
+          </summary>
+          {lib.archive.map((g) => (
+            <div key={g.subject} class="stack gap12">
+              <h3 class="libhead small">{g.subject}</h3>
+              {g.packs.map((e) => (
+                <PackCard
+                  key={e.id}
+                  entry={e}
+                  onToast={onToast}
+                  onPrint={() => setPrinting(e.id)}
+                />
+              ))}
+            </div>
+          ))}
+        </details>
+      )}
+      {query && !lib.current.length && !lib.archive.length && (
+        <p class="muted">Kein Lernpaket passt zu „{query}“.</p>
+      )}
     </section>
   );
 }
 
-function PackCard({ entry, onToast }: { entry: ShelfEntry; onToast: (t: string) => void }) {
+/**
+ * The pack library: current packs and the archive (every child's test date has passed),
+ * each grouped by subject, soonest test first.
+ */
+export function library(snap: ReturnType<typeof useSnap>, day: string, query: string) {
+  const q = query.trim().toLowerCase();
+  const dates = (e: ShelfEntry) =>
+    e.kids.map((k) => snap.progress[progressKey(k, e.id)]?.examDate ?? null);
+  const archived = (e: ShelfEntry) => {
+    const d = dates(e);
+    return d.length > 0 && d.every((x) => x != null && x < day);
+  };
+  const next = (e: ShelfEntry) =>
+    dates(e)
+      .filter((x): x is string => !!x && x >= day)
+      .sort()[0] ?? '9999';
+  const match = (e: ShelfEntry) =>
+    !q ||
+    e.pack.pack.title.toLowerCase().includes(q) ||
+    (e.pack.pack.subject || '').toLowerCase().includes(q);
+  const group = (list: ShelfEntry[]) => {
+    const by = new Map<string, ShelfEntry[]>();
+    for (const e of list) {
+      const s = e.pack.pack.subject || 'Ohne Fach';
+      by.set(s, [...(by.get(s) || []), e]);
+    }
+    return [...by.entries()]
+      .sort(([a], [b]) =>
+        a === 'Ohne Fach' ? 1 : b === 'Ohne Fach' ? -1 : a.localeCompare(b, 'de'),
+      )
+      .map(([subject, packs]) => ({
+        subject,
+        packs: packs.sort(
+          (a, b) => next(a).localeCompare(next(b)) || b.added.localeCompare(a.added),
+        ),
+      }));
+  };
+  const shown = snap.packs.filter(match);
+  return {
+    current: group(shown.filter((e) => !archived(e))),
+    archive: group(shown.filter(archived)),
+  };
+}
+
+function PackCard({
+  entry,
+  onToast,
+  onPrint,
+}: {
+  entry: ShelfEntry;
+  onToast: (t: string) => void;
+  onPrint: () => void;
+}) {
   const snap = useSnap();
   const store = useStore();
   const [cards, setCards] = useState(false);
@@ -75,7 +172,10 @@ function PackCard({ entry, onToast }: { entry: ShelfEntry; onToast: (t: string) 
             )}
           </span>
         </div>
-        <div class="row gap8">
+        <div class="row gap8 wrap">
+          <Button variant="secondary" icon="print" onClick={onPrint}>
+            Drucken
+          </Button>
           <Button variant="secondary" icon="eye" onClick={() => setCards(true)}>
             Karten
           </Button>

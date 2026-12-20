@@ -1,7 +1,7 @@
 {
   "name": "kompassme",
   "private": true,
-  "version": "0.9.1",
+  "version": "0.10.0",
   "description": "KompassMe – a free, offline-first learning app for children. Content stays on the device.",
   "license": "MIT",
   "type": "module",

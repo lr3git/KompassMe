@@ -39,6 +39,18 @@ export interface Meta {
   lastBackup: string | null;
   /** last time the backup reminder was dismissed */
   backupSnoozed: string | null;
+  /** sheets printed lately, so the parent can enter the results afterwards (newest first) */
+  printed?: PrintedSheet[];
+}
+
+export interface PrintedSheet {
+  id: string;
+  packId: string;
+  childId: string | null;
+  title: string;
+  made: string;
+  /** the items behind cards; only these can be entered */
+  items: { n: number; unit: string; level: number; prompt: string; answer: string }[];
 }
 
 export interface Snapshot {
